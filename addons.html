@@ -168,12 +168,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 .addons-hero h1{font-family:Cinzel,serif;font-weight:800;letter-spacing:.04em;margin:0 0 10px;color:#fff;font-size:clamp(1.8rem,4vw,2.6rem)}
 .addons-hero p{color:var(--muted);max-width:640px;margin:0 auto}
 .addon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.addon-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--text)}
-.addon-card:hover{border-color:var(--ember)}
-.addon-card .pill{align-self:flex-start;margin:0}
-.addon-card h3{font-family:Cinzel,serif;font-size:1.35rem;margin:0;color:var(--ember2)}
-.addon-card .url{color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
-.addon-card .go{margin-top:auto;font-weight:600;color:#fff}
+.addon-card{display:flex;flex-direction:column;gap:12px;color:var(--text)}
+.addon-card .who{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.addon-card h3{font-family:Cinzel,serif;font-size:1.35rem;margin:0}
+.addon-card h3 a{color:var(--ember2);text-decoration:none}
+.addon-card h3 a:hover{text-decoration:underline}
+.addon-card .count{color:var(--muted);font-size:.8rem}
+.addon-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.addon-card li a{display:block;padding:7px 10px;border-radius:7px;color:var(--text);text-decoration:none;font-size:.95rem}
+.addon-card li a:hover,.addon-card li a:focus{background:rgba(232,89,58,.12);color:#fff}
+.addon-card li a:after{content:' \2197';color:var(--muted);font-size:.8em}
+.addon-card .go{margin-top:auto;padding-top:6px;font-weight:600;font-size:.9rem;color:var(--ember2);text-decoration:none}
+.addon-card .go:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -201,7 +207,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <header class="addons-hero" id="top">
   <div class="wrap">
     <h1>Addons by Revenant Guild Members</h1>
-    <p>Revenant members make World of Warcraft addons. Click an author to see all of their addons on CurseForge.</p>
+    <p>Revenant members make World of Warcraft addons. Click an addon to open it on CurseForge, or click a name to see that member&rsquo;s CurseForge page.</p>
   </div>
 </header>
 
@@ -209,9 +215,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <section id="addons">
   <div class="wrap">
     <div class="addon-grid">
-      <a class="card addon-card" href="https://www.curseforge.com/members/mareeza/projects" target="_blank" rel="noopener"><span class="pill">CurseForge</span><h3>Mareeza</h3><span class="url">curseforge.com/members/mareeza/projects</span><span class="go">See all addons &rarr;</span></a>
-      <a class="card addon-card" href="https://www.curseforge.com/members/martinfort/projects" target="_blank" rel="noopener"><span class="pill">CurseForge</span><h3>Martinfort</h3><span class="url">curseforge.com/members/martinfort/projects</span><span class="go">See all addons &rarr;</span></a>
-      <a class="card addon-card" href="https://www.curseforge.com/members/devspeed/projects" target="_blank" rel="noopener"><span class="pill">CurseForge</span><h3>DevSpeed</h3><span class="url">curseforge.com/members/devspeed/projects</span><span class="go">See all addons &rarr;</span></a>
+      <div class="card addon-card"><div class="who"><h3><a href="https://www.curseforge.com/members/devspeed/projects" target="_blank" rel="noopener">DevSpeed</a></h3><span class="count">9 addons</span></div><ul><li><a href="https://www.curseforge.com/wow/addons/fogbuddy" target="_blank" rel="noopener">FogBuddy</a></li><li><a href="https://www.curseforge.com/wow/addons/lagbuddy-wow-performance-analyzer" target="_blank" rel="noopener">LagBuddy - WoW Performance Analyzer</a></li><li><a href="https://www.curseforge.com/wow/addons/mage-book-tracker-phases-1-4" target="_blank" rel="noopener">Mage Book Tracker (Phases 1-4)</a></li><li><a href="https://www.curseforge.com/wow/addons/quest-log-xp" target="_blank" rel="noopener">Quest Log XP</a></li><li><a href="https://www.curseforge.com/wow/addons/speedy-autoquest" target="_blank" rel="noopener">Speedy AutoQuest</a></li><li><a href="https://www.curseforge.com/wow/addons/speedy-quicktarget" target="_blank" rel="noopener">Speedy QuickTarget</a></li><li><a href="https://www.curseforge.com/wow/addons/uibuddy-forever-ui-tweaks" target="_blank" rel="noopener">UIBuddy - Forever UI Tweaks</a></li><li><a href="https://www.curseforge.com/wow/addons/vendoredge" target="_blank" rel="noopener">VendorEdge</a></li><li><a href="https://www.curseforge.com/wow/addons/yet-another-totem-status" target="_blank" rel="noopener">Yet Another Totem Status</a></li></ul><a class="go" href="https://www.curseforge.com/members/devspeed/projects" target="_blank" rel="noopener">DevSpeed on CurseForge &rarr;</a></div>
+      <div class="card addon-card"><div class="who"><h3><a href="https://www.curseforge.com/members/mareeza/projects" target="_blank" rel="noopener">Mareeza</a></h3><span class="count">1 addon</span></div><ul><li><a href="https://www.curseforge.com/wow/addons/innervate-please" target="_blank" rel="noopener">Innervate Please</a></li></ul><a class="go" href="https://www.curseforge.com/members/mareeza/projects" target="_blank" rel="noopener">Mareeza on CurseForge &rarr;</a></div>
+      <div class="card addon-card"><div class="who"><h3><a href="https://www.curseforge.com/members/martinfort/projects" target="_blank" rel="noopener">Martinfort</a></h3><span class="count">5 addons</span></div><ul><li><a href="https://www.curseforge.com/wow/addons/guild-muster" target="_blank" rel="noopener">Guild Muster - Revenant</a></li><li><a href="https://www.curseforge.com/wow/addons/owl-info-bar" target="_blank" rel="noopener">Owl Info Bar</a></li><li><a href="https://www.curseforge.com/wow/addons/owlmap" target="_blank" rel="noopener">OwlMap</a></li><li><a href="https://www.curseforge.com/wow/addons/pigeon-frames" target="_blank" rel="noopener">Pigeon Frames</a></li><li><a href="https://www.curseforge.com/wow/addons/revenant-clock" target="_blank" rel="noopener">Revenant Clock</a></li></ul><a class="go" href="https://www.curseforge.com/members/martinfort/projects" target="_blank" rel="noopener">Martinfort on CurseForge &rarr;</a></div>
     </div>
   </div>
 </section>
