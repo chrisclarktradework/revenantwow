@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raid Strats | Revenant | WoW Forever</title>
-<meta name="description" content="Revenant raid strategies: Lord Valthalak and Onyxia. Raid layouts, loot and lore.">
+<meta name="description" content="Revenant raid strategies: Lord Valthalak, The Calling and Onyxia. Raid layouts, loot, lore and consumables by class.">
 <meta property="og:title" content="Raid Strats | Revenant">
 <meta property="og:description" content="Revenant raid strategies: Lord Valthalak and Onyxia.">
 <meta property="og:image" content="https://www.revenantwow.com/revenant-banner.jpg">
@@ -180,7 +180,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 .rs-sub button{padding:7px 16px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;font-weight:600}
 .rs-sub button[aria-selected=true]{background:rgba(232,89,58,.18);border-color:var(--ember2);color:#fff}
 .rs-note{color:var(--muted);font-size:.9rem}
-.rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.rs-grid{grid-template-columns:1fr}}
+.rs-panel code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
+.rs-panel a{color:var(--ember2)}
+.rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.rs-panel code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
+.rs-panel a{color:var(--ember2)}
+.rs-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -197,7 +201,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <li class="hide"><a class="link" href="index.html#apply">Apply</a></li>
       <li><a class="link" href="roster.html">Roster</a></li>
       <li class="dd"><a class="link" href="roster.html#team">Raid Teams</a><ul class="sub"><!--TEAMSNAV--><li><a href="roster.html#team-coffee-geist-team">Coffee Geist Team</a></li><li><a href="roster.html#team-peek-monday-40">Peek Monday 40-Man</a></li><li><a href="roster.html#team-zerxspeed-tuesday-20">ZerxSpeed Tuesday 20-Man</a></li><li><a href="roster.html#team-zerxspeed-wednesday-10">ZerxSpeed Wednesday 10-Man</a></li><li><a href="roster.html#team-mareeza-calling-40">Mareeza The Calling 40-Man</a></li><li><a href="roster.html#team-dalian-wednesday-20">Dalian Wednesday Progression 20-Man</a></li><li><a href="roster.html#team-peek-thursday-20">Peek Thursday Progression 20-Man</a></li><li><a href="roster.html#team-onyxia-week1-40">Week 1 Onyxia Guild Run 40-Man</a></li><!--/TEAMSNAV--></ul></li>
-      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li></ul></li>
+      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li></ul></li>
       <li><a class="link" href="addons.html">Revenant Addons</a></li>
       <li><a class="link rla" href="https://rla.revenantwow.com" target="_blank" rel="noopener">RLA</a></li>
       <li class="dli"><a class="disc" href="https://discord.gg/revenantwow" target="_blank" rel="noopener">Discord</a></li>
@@ -212,7 +216,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
     <p>Layouts, strategy, loot and lore for Revenant raids. Click an image to open it full size.</p>
     <div class="rs-tabs" role="tablist">
       <button class="rs-tab" type="button" role="tab" aria-selected="true" data-tab="valthalak">Lord Valthalak</button>
+      <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="calling">The Calling</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="onyxia">Onyxia</button>
+      <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="consumables">Consumables</button>
     </div>
   </div>
 </header>
@@ -241,6 +247,158 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <p class="rs-note">Numbers from our 2 kills on 28 Nov (combat log).</p>
 <h2>Loot</h2>
 <a href="raid-strats/valthalak-loot.jpg" target="_blank" rel="noopener"><img src="raid-strats/valthalak-loot.jpg" alt="Lord Valthalak loot table" loading="lazy"></a>
+    </div>
+    <div class="rs-panel" id="calling">
+<a href="raid-strats/calling-banner.jpg" target="_blank" rel="noopener"><img src="raid-strats/calling-banner.jpg" alt="The Calling" loading="lazy"></a>
+
+<h2>Quest Chain</h2>
+<p><strong>The Calling Quest - Silithus: Quest List</strong></p>
+<p>Each player must do the full chain. The Calling is not sharable. You must be level 58 or more.</p>
+<p><strong>1. Dearest Natalia</strong> (quest 8304)</p>
+<ul>
+<li>From: Commander Mar&#x27;alith, Cenarion Hold</li>
+<li><a href="https://www.wowhead.com/forever/quest=8304" target="_blank" rel="noopener">https://www.wowhead.com/forever/quest=8304</a></li>
+</ul>
+<p><strong>2. Glyph Chasing</strong> (quest 8309)</p>
+<ul>
+<li>From: Rutgar Glyphshaper, Bronzebeard&#x27;s Encampment</li>
+<li>Use the Transcription Kit to make a rubbing in each of the 3 hives: Hive&#x27;Ashi, Hive&#x27;Zora and Hive&#x27;Regal.</li>
+<li><a href="https://www.wowhead.com/forever/quest=8309" target="_blank" rel="noopener">https://www.wowhead.com/forever/quest=8309</a></li>
+</ul>
+<p><strong>3. Breaking the Code</strong> (quest 8310)</p>
+<ul>
+<li>From: Frankal Stonebridge, Bronzebeard&#x27;s Encampment</li>
+<li>Take it at the same time as Glyph Chasing.</li>
+<li><a href="https://www.wowhead.com/forever/quest=8310" target="_blank" rel="noopener">https://www.wowhead.com/forever/quest=8310</a></li>
+</ul>
+<p><strong>4. Unraveling the Mystery</strong> (quest 8314)</p>
+<ul>
+<li>From: Rutgar Glyphshaper. Go to Geologist Larksbane, Cenarion Hold (49.7, 37.5).</li>
+<li><a href="https://www.wowhead.com/forever/quest=8314" target="_blank" rel="noopener">https://www.wowhead.com/forever/quest=8314</a></li>
+</ul>
+<p><strong>5. The Calling</strong> (quest 8315): THE RAID QUEST</p>
+<ul>
+<li>From: Geologist Larksbane, Cenarion Hold (49.7, 37.5)</li>
+<li>Go to the Bones of Grakkarond: <code>/way 47.8 54.9</code></li>
+<li>Kill Aluntir, Arakis and Xil&#x27;xix. Then kill Emissary Roman&#x27;khan.</li>
+<li>Loot the Crystal Unlocking Mechanism. Go back to Larksbane.</li>
+<li><a href="https://www.wowhead.com/forever/quest=8315" target="_blank" rel="noopener">https://www.wowhead.com/forever/quest=8315</a></li>
+</ul>
+<p><strong>6. Armaments of War</strong></p>
+<ul>
+<li>From: Geologist Larksbane. One quest for your class. You get BOTH items. There is no choice.</li>
+<li>Warrior 8316, Paladin 8376, Hunter 8377, Rogue 8378, Priest 8379, Shaman 8380, Mage and Warlock 8381, Druid 8382</li>
+</ul>
+<p><strong>Do steps 1 to 4 before raid day.</strong> Do not come to the raid without The Calling in your quest log.</p>
+<h2>Raid Layout: the 3 Bugs</h2>
+<a href="raid-strats/calling-layout.jpg" target="_blank" rel="noopener"><img src="raid-strats/calling-layout.jpg" alt="The Calling raid layout, 3 bugs" loading="lazy"></a>
+<h2>Strategy: the 3 Bugs</h2>
+<p><strong>The Calling Quest - Silithus: Strategy for 40 players</strong></p>
+<p><strong>Where:</strong> Bones of Grakkarond, <code>/way 47.8 54.9</code>. Each player who wants the reward must have the quest. It is not sharable.</p>
+<p><strong>Group (40):</strong> 3 tanks (Tank 1 is the main tank, Tanks 2 and 3 are the off tanks), 8 to 10 healers, the rest damage. Bring Hunters, Warlocks and Priests for the mana drain on the Emissary.</p>
+<p><strong>Before the pull</strong></p>
+<ul>
+<li>Kill all silithid inside 40 yards of the bones.</li>
+<li>Put the marks on the bugs: Skull on Aluntir (wasp), Cross on Arakis (worker), Square on Xil&#x27;xix (reaver).</li>
+<li>Healers and ranged make a camp at the center. They do not move in the bug phase.</li>
+<li>One player uses the Glyphs of Calling at the camp. The 3 bugs appear.</li>
+</ul>
+<p><strong>The bugs (Classic data, not confirmed in Forever)</strong></p>
+<ul>
+<li>Aluntir (wasp), Arakis (worker) and Xil&#x27;xix (reaver). Level 62 rare elite, about 97,000 health each.</li>
+<li>Melee: about 1,100 per hit, one hit each 1.2 seconds.</li>
+<li>Berserker Charge: 40 yard range, knocks the target back, weapon damage plus 150.</li>
+</ul>
+<p><strong>Tanks (Warrior, Druid, Paladin)</strong></p>
+<ul>
+<li>One tank for each bug. Pull your bug 28 yards from the camp to your mark: Aluntir north, Arakis south-west, Xil&#x27;xix south-east.</li>
+<li>Keep your back to the camp. The knockback then throws you to the healers, not out of range. If a rib bone is near, put your back on it.</li>
+<li>Walk back to your mark after each knockback.</li>
+<li>Keep Thunder Clap and Demoralizing Shout or Roar on your bug.</li>
+</ul>
+<p><strong>Kill order</strong></p>
+<p>1. Aluntir (Skull): all damage here.</p>
+<p>2. Arakis (Cross): all damage here when Aluntir is dead.</p>
+<p>3. Xil&#x27;xix (Square): stop at 10%. Fill health and mana. Then kill it.</p>
+<p><strong>Healers</strong></p>
+<ul>
+<li>Priest: 3 healers for each tank, by name. Shield and Renew on your tank.</li>
+<li>Paladin: tank healer. Holy Light and Flash of Light on your tank.</li>
+<li>Druid: Rejuvenation and Regrowth on all 3 tanks.</li>
+<li>Shaman: Chain Heal the camp. Heal each player that a bug charges.</li>
+</ul>
+<p><strong>Melee (Warrior, Rogue, Ret Paladin, Enhancement Shaman, Cat Druid)</strong></p>
+<ul>
+<li>Stand behind the kill target. Never in front of a bug.</li>
+<li>Go around the outside from Aluntir to Arakis to Xil&#x27;xix.</li>
+</ul>
+<p><strong>Ranged (Hunter, Mage, Warlock, Shadow Priest, Elemental Shaman, Boomkin)</strong></p>
+<ul>
+<li>Stay in the camp. All 3 bugs are in range. Kill target only.</li>
+<li>Hunter: Hunter&#x27;s Mark on the kill target. Feign Death if a bug turns to you.</li>
+<li>Warlock: Curse of the Elements or Curse of Shadow. Not Curse of Recklessness: it adds attack power.</li>
+</ul>
+<p><strong>Then: Emissary Roman&#x27;khan</strong></p>
+<ul>
+<li>He appears when the third bug dies, about 70 yards south-east (Classic server data).</li>
+<li>Tank 1 is free after Aluntir. He goes there and takes the Emissary. Tanks 2 and 3 are the off tanks.</li>
+<li>Drain his mana all the time: Viper Sting, Drain Mana, Mana Burn. At full mana he uses Explode.</li>
+<li>Wilt hits about 10 mana users for Nature damage and takes their mana. Shaman: Nature Resistance Totem. Healers: HoTs on the Wilt targets.</li>
+<li>System Shock hits a random player for 1,500 to 4,000. Keep all players at high health.</li>
+<li>Each player that dies heals him 2%. Stay alive. Burn him fast.</li>
+<li>Each player with the quest loots the Crystal Unlocking Mechanism.</li>
+</ul>
+<p><strong>Tests to do on the first try</strong></p>
+<ul>
+<li>Hibernate (Druid) and Scare Beast (Hunter): the bugs are Beasts. Try them on Xil&#x27;xix. Bosses are often immune.</li>
+<li>Find which bug knocks back the farthest. If it is not Aluntir, kill that bug first.</li>
+</ul>
+<h2>Raid Layout: Emissary Roman'khan</h2>
+<a href="raid-strats/calling-emissary.jpg" target="_blank" rel="noopener"><img src="raid-strats/calling-emissary.jpg" alt="Emissary Roman khan layout" loading="lazy"></a>
+<h2>Strategy: Emissary Roman'khan</h2>
+<p><strong>The Calling Quest - Silithus: Emissary Roman&#x27;khan (40 players)</strong></p>
+<p><strong>Where:</strong> He appears about 70 yards south-east of the bones when Xil&#x27;xix dies.</p>
+<p><strong>His abilities (Classic data, not confirmed in Forever)</strong></p>
+<ul>
+<li><strong>Wilt:</strong> locks on about 10 mana users. About 500 Nature damage each hit. It takes their mana and gives it to him.</li>
+<li><strong>System Shock:</strong> a random player takes 1,500 to 4,000 damage. More often and harder as his mana goes up.</li>
+<li><strong>Explode:</strong> at full mana. Very large damage to the players near him.</li>
+<li><strong>Drain Life:</strong> each player that his abilities kill gives him 2% health.</li>
+</ul>
+<p><strong>Positions</strong></p>
+<ul>
+<li>Tank 1: south-east side. Turn him away from the raid.</li>
+<li>Tank 2: off tank, north-east side. Take him if Tank 1 dies.</li>
+<li>Tank 3: off tank, south-west side. Third on threat. Do damage.</li>
+<li>Melee: behind him, north-west side.</li>
+<li>Mana drain team: 20 yards from him.</li>
+<li>Healers and ranged: 3 camps at 30 yards (West, North-West, North). Stay near the totems of your party.</li>
+</ul>
+<p><strong>Jobs</strong></p>
+<ul>
+<li>Priest (healer): 3 healers on Tank 1, by name. Shield the Wilt targets.</li>
+<li>Paladin (healer): Tank 1 only.</li>
+<li>Druid (healer): Rejuvenation on each Wilt target. Innervate a healer.</li>
+<li>Shaman (healer): Chain Heal your camp. Nature Resistance Totem.</li>
+<li>Hunter: Viper Sting on him at all times. Aspect of the Wild.</li>
+<li>Warlock: 2 Warlocks by name use Drain Mana. The others do damage.</li>
+<li>Shadow Priest: Mana Burn.</li>
+<li>Melee and ranged: full damage. Do not stop for Wilt.</li>
+</ul>
+<p><strong>Order of the fight</strong></p>
+<p>1. Xil&#x27;xix at 10%: stop. All players drink. Tank 1 goes to the Emissary mark.</p>
+<p>2. Kill Xil&#x27;xix. Tank 1 takes the Emissary. Go to your marks.</p>
+<p>3. Mana drain starts at once. Damage starts when Tank 1 has threat.</p>
+<p>4. His mana above 75%: use all cooldowns. Kill him before Explode.</p>
+<p><strong>Rules</strong></p>
+<ul>
+<li>Do not stand in front of him.</li>
+<li>No deaths. Use Healthstones and potions early.</li>
+<li>One player calls his mana at 25, 50 and 75%.</li>
+<li>Each player with the quest loots the Crystal Unlocking Mechanism.</li>
+</ul>
+<h2>Quest Rewards</h2>
+<a href="raid-strats/calling-rewards.jpg" target="_blank" rel="noopener"><img src="raid-strats/calling-rewards.jpg" alt="The Calling quest rewards by class" loading="lazy"></a>
     </div>
     <div class="rs-panel" id="onyxia">
 <a href="raid-strats/onyxia-banner.jpg" target="_blank" rel="noopener"><img src="raid-strats/onyxia-banner.jpg" alt="Onyxia" loading="lazy"></a>
@@ -344,6 +502,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <h2>Lore</h2>
 <a href="raid-strats/onyxia-lore.jpg" target="_blank" rel="noopener"><img src="raid-strats/onyxia-lore.jpg" alt="Onyxia lore, Lady Katrana Prestor" loading="lazy"></a>
     </div>
+    <div class="rs-panel" id="consumables">
+
+<h2>Consumables by Class</h2>
+<p>Names and effects as Wowhead Forever shows them (2 Dec 2026). Some Forever names are new: Elixir of Greater Defense (+450 armor), Elixir of Greater Strength (+25 Strength), Mageblood Elixir and Elixir of Greater Fortitude (+400 health).</p>
+<a href="raid-strats/consumables.jpg" target="_blank" rel="noopener"><img src="raid-strats/consumables.jpg" alt="Raid consumables by class and spec" loading="lazy"></a>
+<h3>For Onyxia</h3>
+<ul><li><strong>Everyone: 2 or more Greater Fire Protection Potions.</strong> One at the start of Phase 2, one in Phase 3.</li>
+<li>Onyxia is fire immune. Mages use Frost: Elixir of Frost Power, not fire elixirs.</li>
+<li>One flask only. Flasks do not stack.</li></ul>
+
+    </div>
   </div>
 </section>
 </main>
@@ -358,7 +527,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 (function(){
   var tabs=document.querySelectorAll('.rs-tab');
   function show(id){
-    if(id!=='valthalak'&&id!=='onyxia')id='valthalak';
+    if(['valthalak','calling','onyxia','consumables'].indexOf(id)<0)id='valthalak';
     tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false');});
     document.querySelectorAll('.rs-panel').forEach(function(p){p.classList.toggle('on',p.id===id);});
   }
