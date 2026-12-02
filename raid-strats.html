@@ -182,6 +182,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 .rs-note{color:var(--muted);font-size:.9rem}
 .rs-panel code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
 .rs-panel a{color:var(--ember2)}
+.rs-table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:.95rem}
+.rs-table th,.rs-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.rs-table th{background:rgba(201,52,31,.25);color:#fff;font-family:Cinzel,serif}
+.rs-table td:first-child{background:rgba(255,255,255,.03);min-width:190px}
 .rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.rs-panel code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
 .rs-panel a{color:var(--ember2)}
 .rs-grid{grid-template-columns:1fr}}
@@ -290,6 +294,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <li>Warrior 8316, Paladin 8376, Hunter 8377, Rogue 8378, Priest 8379, Shaman 8380, Mage and Warlock 8381, Druid 8382</li>
 </ul>
 <p><strong>Do steps 1 to 4 before the raid.</strong> Do not come to the raid without The Calling in your quest log.</p>
+<h2>Enemies, Abilities and Counters</h2>
+<p class="rs-note">Health from Wowhead Forever NPC pages (2 Dec 2026). Ability details are Classic data (warcraft.wiki.gg, Wowhead, emulator scripts). Forever changes are not confirmed.</p>
+<div style="overflow-x:auto"><table class="rs-table">
+<tr><th>Enemy</th><th>Ability</th><th>What it does</th><th>How to counter</th></tr>
+<tr><td rowspan="2"><strong>Aluntir</strong><br>Hive&#x27;Ashi Overlord (wasp)<br>Skull, north, kill 1<br>97,110 health</td>
+<td>Melee</td><td>About 1,100 per hit, about one hit each 1.2 sec.</td><td>One tank only. Demoralizing Shout or Roar and Thunder Clap on it. Tank cooldowns. Melee stand behind it.</td></tr>
+<tr><td>Berserker Charge</td><td>Charges a player up to 40 yd away. Knocks the player back. Weapon damage plus 150. About every 12 to 15 sec.</td><td>Tank keeps the back to the camp (or a rib bone), so the knockback throws the tank to the healers. Walk back to the mark. Keep all players at high health. Hunters: Feign Death if it turns to you.</td></tr>
+<tr><td rowspan="2"><strong>Arakis</strong><br>Hive&#x27;Zora Overlord (worker)<br>Cross, south-west, kill 2<br>97,110 health</td>
+<td>Melee</td><td>About 1,100 per hit, about one hit each 1.2 sec.</td><td>Same as Aluntir. All damage here when Aluntir is dead.</td></tr>
+<tr><td>Berserker Charge</td><td>Same charge and knockback as Aluntir.</td><td>Same as Aluntir. Healers heal the charge target at once.</td></tr>
+<tr><td rowspan="2"><strong>Xil&#x27;xix</strong><br>Hive&#x27;Regal Overlord (reaver)<br>Square, south-east, kill 3<br>145,665 health (50% more)</td>
+<td>Melee</td><td>About 1,100 per hit, about one hit each 1.2 sec.</td><td>Same as Aluntir. It lives the longest: its tank needs the most healing.</td></tr>
+<tr><td>Berserker Charge</td><td>Same charge and knockback.</td><td><strong>STOP at 10%.</strong> All players fill health and mana. Tank 1 goes to the Emissary mark. Then kill it: the Emissary comes when it dies.</td></tr>
+<tr><td rowspan="4"><strong>Emissary Roman&#x27;khan</strong><br>Qiraji Emissary (Anubisath)<br>266,500 health, 432,300 mana</td>
+<td>Wilt</td><td>Locks on about 10 mana users. About 500 Nature damage each hit. Drains their mana all the time and gives it to him.</td><td>HoTs and Shields on the Wilt targets. Shaman: Nature Resistance Totem. Wilt targets drink mana potions and keep casting.</td></tr>
+<tr><td>System Shock</td><td>A random player takes 1,500 to 4,000 damage. Heals him a little. More often and harder as his mana goes up.</td><td>Keep all players above 4,000 health. Drain his mana so it stays weak.</td></tr>
+<tr><td>Explode</td><td>When his mana is full: a very large AoE hit on the raid.</td><td><strong>Drain his mana all fight:</strong> Viper Sting, Drain Mana, Mana Burn. One player calls his mana at 25, 50 and 75%. Above 75%: all cooldowns and burn him.</td></tr>
+<tr><td>Drain Life</td><td>Each player his abilities kill heals him 2% (about 5,300).</td><td>No deaths. Healthstones and potions early. Burn him fast.</td></tr>
+</table></div>
+
 <h2>Raid Layout: the 3 Bugs</h2>
 <a href="raid-strats/calling-layout.jpg" target="_blank" rel="noopener"><img src="raid-strats/calling-layout.jpg" alt="The Calling raid layout, 3 bugs" loading="lazy"></a>
 <h2>Strategy: the 3 Bugs</h2>
