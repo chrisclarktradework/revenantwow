@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raid Strats | Revenant | WoW Forever</title>
+<meta name="description" content="Revenant raid strategies: Lord Valthalak and Onyxia. Raid layouts, loot and lore.">
+<meta property="og:title" content="Raid Strats | Revenant">
+<meta property="og:description" content="Revenant raid strategies: Lord Valthalak and Onyxia.">
+<meta property="og:image" content="https://www.revenantwow.com/revenant-banner.jpg">
+<meta property="og:url" content="https://www.revenantwow.com/raid-strats.html">
+<link rel="icon" type="image/png" href="revenant-icon.png">
+<link rel="apple-touch-icon" href="revenant-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0605;
+  --bg2:#150908;
+  --panel:#170d0b;
+  --panel2:#1f1210;
+  --line:#3b1c15;
+  --ember:#c9341f;
+  --ember2:#e8593a;
+  --steel:#d8d0c8;
+  --text:#ece3db;
+  --muted:#a89088;
+  --ok:#8fd18f;
+  --bad:#ff8a80;
+  --discord:#5865f2;
+  --rla:#e3261b;
+  --rla-hi:#ff5a43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ember2)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:.04em;margin:0 0 .5rem}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--steel)}
+h3{font-size:1.15rem;color:var(--ember2)}
+p{margin:0 0 1rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(10,6,5,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--steel);font-family:Cinzel,serif;font-weight:800;letter-spacing:.12em;font-size:1rem}
+.brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;align-items:center}
+.nav a.link{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500}
+.nav a.link:hover{color:var(--text)}
+.nav a.disc{background:var(--discord);color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;padding:7px 12px;border-radius:6px}
+
+
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 520px at 50% -10%,rgba(201,52,31,.22),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg));
+  border-bottom:1px solid var(--line)}
+.hero .wrap{padding:56px 16px 64px;text-align:center}
+.hero img.logo{width:min(760px,94vw);height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(201,52,31,.22)}
+.discord-band .crest{width:72px;height:72px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(88,101,242,.4)}
+.discord-band .lhs{display:flex;gap:18px;align-items:center}
+.hero .tag{margin:26px auto 8px;font-family:Cinzel,serif;font-size:clamp(1.1rem,2.5vw,1.5rem);color:var(--steel);letter-spacing:.08em}
+.hero .sub{max-width:640px;margin:0 auto 26px;color:var(--muted);font-size:1.05rem}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn.primary{background:linear-gradient(180deg,#d63b24,#8f1c10);color:#fff;box-shadow:0 8px 24px rgba(201,52,31,.3)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.discord{background:var(--discord);color:#fff;box-shadow:0 8px 24px rgba(88,101,242,.25)}
+.btn.discord:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn.ghost:hover{border-color:var(--ember)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn svg{width:20px;height:20px;fill:currentColor}
+
+section{padding:64px 0}
+section+section{border-top:1px solid var(--line)}
+.lead{color:var(--muted);max-width:760px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:28px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:22px}
+.card .time{font-family:Cinzel,serif;font-size:1.7rem;font-weight:800;color:var(--ember2);line-height:1.1}
+.card .name{font-weight:600;margin:8px 0 6px;color:var(--steel)}
+.card p{color:var(--muted);font-size:.95rem;margin:0}
+.card.coffee{border-color:#5a2e1c}
+.pill{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-bottom:10px}
+.note{margin-top:22px;color:var(--muted);font-size:.95rem}
+.values{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:28px}
+
+.discord-band{background:linear-gradient(90deg,rgba(88,101,242,.16),rgba(88,101,242,.04));border:1px solid rgba(88,101,242,.4);border-radius:14px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-top:32px}
+.discord-band h3{color:#fff;margin:0 0 4px;font-family:Inter,sans-serif;letter-spacing:0;font-size:1.2rem}
+.discord-band p{margin:0;color:var(--muted)}
+.discord-band a.url{font-size:1.15rem;font-weight:600;color:#c7ccff;word-break:break-all}
+
+form{margin-top:28px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:28px}
+.row{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.row3{display:grid;gap:18px;grid-template-columns:1fr 1fr 1fr}
+@media(max-width:760px){.row,.row3{grid-template-columns:1fr}}
+select:disabled{opacity:.5}
+fieldset .field{margin-bottom:6px}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
+.field{margin-bottom:18px}
+.help{color:var(--muted);font-size:.82rem;margin:4px 0 0}
+input[type=text],select,textarea{width:100%;background:#0f0807;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px 12px;font:inherit;font-size:.96rem}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23a89088' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+select option,select optgroup{background:#15100e;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(201,52,31,.5);outline-offset:1px;border-color:var(--ember)}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 18px}
+legend{font-weight:600;font-size:.92rem;padding:0 6px}
+.opts{display:grid;gap:8px 18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{display:flex;align-items:flex-start;gap:9px;font-weight:400;font-size:.95rem;cursor:pointer;padding:6px 4px}
+.opt input{margin-top:4px;accent-color:var(--ember)}
+.opt small{display:block;color:var(--muted);font-size:.8rem}
+.hp{position:absolute;left:-9999px;top:-9999px}
+.status{margin-top:14px;font-weight:500;min-height:1.4em}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+.req{color:var(--ember2)}
+
+.burger{display:none;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;width:42px;height:38px;align-items:center;justify-content:center;cursor:pointer;color:var(--text);padding:0}
+.burger svg{display:block}
+.nav .disc.mob{display:none}
+.navr{display:flex;align-items:center;gap:10px}
+@media(max-width:760px){
+  .burger,.nav .disc.mob{display:inline-flex}
+  .nav ul{position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0d0706;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.6);padding:4px 16px 14px;display:none}
+  .nav.open ul{display:flex}
+  .nav ul li.hide{display:block}
+  .nav ul li.dli{display:none}
+  .nav ul a.link{display:block;padding:13px 4px;font-size:1rem;border-bottom:1px solid rgba(59,28,21,.6)}
+  .nav ul a.link.on{border-bottom:1px solid rgba(59,28,21,.6);padding-bottom:13px;color:#fff;box-shadow:inset 3px 0 0 var(--ember);padding-left:12px}
+}
+.nav a.link.rla{color:var(--rla-hi);font-weight:600}
+.nav a.link.rla:hover{color:#fff}
+#rla{background:
+  radial-gradient(700px 380px at 12% 0%,rgba(227,38,27,.20),transparent 65%),
+  linear-gradient(180deg,#120605,var(--bg));
+  border-bottom:1px solid var(--line)}
+.rla-card{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:center;background:linear-gradient(180deg,rgba(40,10,8,.85),rgba(18,8,6,.9));border:1px solid rgba(227,38,27,.45);border-radius:16px;padding:32px;box-shadow:0 0 0 1px rgba(227,38,27,.08),0 24px 70px rgba(227,38,27,.16)}
+.rla-card img.rla-logo{width:240px;height:240px;border-radius:50%;display:block;box-shadow:0 0 0 2px rgba(227,38,27,.55),0 0 46px rgba(227,38,27,.35)}
+.rla-card h2{color:#fff;margin-bottom:.35rem}
+.rla-card h2 span{color:var(--rla-hi)}
+.rla-card .pill{border-color:rgba(227,38,27,.55);color:var(--rla-hi)}
+.rla-card .lead{color:var(--text);font-size:1.05rem;max-width:none}
+.rla-card .soon{color:var(--muted);margin-bottom:22px}
+.rla-card .btns{justify-content:flex-start}
+.btn.rla{background:linear-gradient(180deg,#ef3526,#9c140c);color:#fff;box-shadow:0 8px 26px rgba(227,38,27,.38)}
+.btn.rla:hover{filter:brightness(1.1)}
+.rla-credits{margin-top:24px;padding-top:18px;border-top:1px solid rgba(227,38,27,.25);color:var(--muted);font-size:.9rem}
+.rla-credits p{margin:0 0 6px}
+.rla-credits a{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .rla-card{grid-template-columns:1fr;gap:22px;padding:24px 18px;text-align:center}
+  .rla-card img.rla-logo{width:170px;height:170px;margin:0 auto}
+  .rla-card .btns{justify-content:center}
+}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.nav ul li.dd{position:relative}
+#navmenu .sub{display:none;position:absolute;top:100%;left:-14px;flex-direction:column;align-items:stretch;gap:0;min-width:280px;padding:8px 0;margin:0;list-style:none;background:#0d0706;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.6);z-index:80}
+#navmenu li.dd:hover>.sub,#navmenu li.dd:focus-within>.sub{display:flex}
+#navmenu .sub a{display:block;padding:9px 16px;color:var(--muted);font-size:.9rem;white-space:nowrap;text-decoration:none;border:0}
+#navmenu .sub a:hover,#navmenu .sub a:focus{color:#fff;background:rgba(232,89,58,.12)}
+#navmenu li.dd>a.link:after{content:' \25BE';font-size:.75em}
+@media(max-width:760px){#navmenu .sub{display:flex;position:static;min-width:0;box-shadow:none;border:0;border-radius:0;background:none;padding:0 0 8px 14px}#navmenu .sub a{padding:9px 4px;font-size:.92rem;border-bottom:1px solid rgba(59,28,21,.35)}}
+
+.rs-hero{padding:56px 0 26px;text-align:center;background:radial-gradient(900px 300px at 50% 0,rgba(201,52,31,.18),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
+.rs-hero h1{font-family:Cinzel,serif;font-weight:800;letter-spacing:.04em;margin:0 0 10px;color:#fff;font-size:clamp(1.8rem,4vw,2.6rem)}
+.rs-hero p{color:var(--muted);max-width:680px;margin:0 auto}
+.rs-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 0}
+.rs-tab{font-family:Cinzel,serif;font-weight:700;font-size:1.05rem;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer}
+.rs-tab[aria-selected=true]{background:linear-gradient(180deg,#a8321f,#7a1f14);color:#fff;border-color:#c9341f}
+.rs-panel{display:none}.rs-panel.on{display:block}
+.rs-panel img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.rs-panel h2{font-family:Cinzel,serif;color:var(--ember2);margin:34px 0 12px;font-size:1.5rem}
+.rs-panel h3{font-family:Cinzel,serif;color:#fff;margin:22px 0 8px;font-size:1.15rem}
+.rs-panel ul{margin:0 0 6px;padding-left:20px}.rs-panel li{margin:4px 0;line-height:1.5}
+.rs-panel p{line-height:1.6}
+.rs-sub{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.rs-sub button{padding:7px 16px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;font-weight:600}
+.rs-sub button[aria-selected=true]{background:rgba(232,89,58,.18);border-color:var(--ember2);color:#fff}
+.rs-note{color:var(--muted);font-size:.9rem}
+.rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.rs-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="revenant-icon.png" alt="Revenant crest">REVENANT</a>
+    <div class="navr">
+    <a class="disc mob" href="https://discord.gg/revenantwow" target="_blank" rel="noopener">Discord</a>
+    <button class="burger" id="burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="navmenu"><svg viewBox="0 0 24 24" width="22" height="22"><path id="bico" d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+    <ul id="navmenu">
+      <li class="hide"><a class="link" href="index.html#about">About</a></li>
+      <li class="hide"><a class="link" href="index.html#raids">Raid Times</a></li>
+      <li class="hide"><a class="link" href="index.html#apply">Apply</a></li>
+      <li><a class="link" href="roster.html">Roster</a></li>
+      <li class="dd"><a class="link" href="roster.html#team">Raid Teams</a><ul class="sub"><!--TEAMSNAV--><li><a href="roster.html#team-coffee-geist-team">Coffee Geist Team</a></li><li><a href="roster.html#team-peek-monday-40">Peek Monday 40-Man</a></li><li><a href="roster.html#team-zerxspeed-tuesday-20">ZerxSpeed Tuesday 20-Man</a></li><li><a href="roster.html#team-zerxspeed-wednesday-10">ZerxSpeed Wednesday 10-Man</a></li><li><a href="roster.html#team-mareeza-calling-40">Mareeza The Calling 40-Man</a></li><li><a href="roster.html#team-dalian-wednesday-20">Dalian Wednesday Progression 20-Man</a></li><li><a href="roster.html#team-peek-thursday-20">Peek Thursday Progression 20-Man</a></li><li><a href="roster.html#team-onyxia-week1-40">Week 1 Onyxia Guild Run 40-Man</a></li><!--/TEAMSNAV--></ul></li>
+      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li></ul></li>
+      <li><a class="link" href="addons.html">Revenant Addons</a></li>
+      <li><a class="link rla" href="https://rla.revenantwow.com" target="_blank" rel="noopener">RLA</a></li>
+      <li class="dli"><a class="disc" href="https://discord.gg/revenantwow" target="_blank" rel="noopener">Discord</a></li>
+    </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="rs-hero" id="top">
+  <div class="wrap">
+    <h1>Raid Strats</h1>
+    <p>Layouts, strategy, loot and lore for Revenant raids. Click an image to open it full size.</p>
+    <div class="rs-tabs" role="tablist">
+      <button class="rs-tab" type="button" role="tab" aria-selected="true" data-tab="valthalak">Lord Valthalak</button>
+      <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="onyxia">Onyxia</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="rs-panel on" id="valthalak">
+<a href="raid-strats/valthalak-banner.jpg" target="_blank" rel="noopener"><img src="raid-strats/valthalak-banner.jpg" alt="Lord Valthalak" loading="lazy"></a>
+
+<h2>Raid Layout</h2>
+<a href="raid-strats/valthalak-layout.jpg" target="_blank" rel="noopener"><img src="raid-strats/valthalak-layout.jpg" alt="Lord Valthalak raid layout, 10 players" loading="lazy"></a>
+<h2>Strategy</h2>
+<h3>Phase 1 (100% to 40%)</h3>
+<ul><li>Druid tank holds him on the back wall. His back points to the raid.</li>
+<li><strong>Melee kill the Spectral Assassins on sight.</strong> They come 2 at a time. Their Defile stuns a player.</li>
+<li><strong>Drain his mana all fight</strong> (Viper Sting, Drain Mana, Mana Burn). Shadow Wrath costs 100 mana, so no mana = no Shadow Wrath.</li>
+<li><strong>Wound Poison all fight.</strong> Energy Siphon heals him for 10,000 about every 13 sec.</li></ul>
+<h3>Phase 2 (40% to 15%)</h3>
+<ul><li>Shadow Staff: about 1,650 shadow to all players in 10 yd, every 2.4 sec.</li>
+<li>Warrior: Disarm on cooldown. Low-health melee leave the 10 yd zone.</li>
+<li>Healers: have big heals ready for Phase 3.</li></ul>
+<h3>Phase 3 (15% to dead)</h3>
+<ul><li>Shadow Bolt Volley: about 1,150 shadow on about 7 players every 2 sec.</li>
+<li>Shadow Protection potions. All healer cooldowns. Burn him (about 12 sec).</li></ul>
+<p class="rs-note">Numbers from our 2 kills on 28 Nov (combat log).</p>
+<h2>Loot</h2>
+<a href="raid-strats/valthalak-loot.jpg" target="_blank" rel="noopener"><img src="raid-strats/valthalak-loot.jpg" alt="Lord Valthalak loot table" loading="lazy"></a>
+    </div>
+    <div class="rs-panel" id="onyxia">
+<a href="raid-strats/onyxia-banner.jpg" target="_blank" rel="noopener"><img src="raid-strats/onyxia-banner.jpg" alt="Onyxia" loading="lazy"></a>
+
+<h2>Raid Layout</h2>
+<div class="rs-sub" role="tablist">
+<button type="button" role="tab" aria-selected="true" data-ph="1">Phase 1 &middot; Ground</button>
+<button type="button" role="tab" aria-selected="false" data-ph="2">Phase 2 &middot; Air</button>
+<button type="button" role="tab" aria-selected="false" data-ph="3">Phase 3 &middot; Fear</button></div>
+<div class="ph" data-ph="1"><a href="raid-strats/onyxia-p1.jpg" target="_blank" rel="noopener"><img src="raid-strats/onyxia-p1.jpg" alt="Onyxia phase 1 layout" loading="lazy"></a></div>
+<div class="ph" data-ph="2" hidden><a href="raid-strats/onyxia-p2.jpg" target="_blank" rel="noopener"><img src="raid-strats/onyxia-p2.jpg" alt="Onyxia phase 2 layout with breath lanes" loading="lazy"></a></div>
+<div class="ph" data-ph="3" hidden><a href="raid-strats/onyxia-p3.jpg" target="_blank" rel="noopener"><img src="raid-strats/onyxia-p3.jpg" alt="Onyxia phase 3 layout with lava cracks" loading="lazy"></a></div>
+<h2>Strategy</h2>
+<h3>🐉 ONYXIA – Raid Strat (40-man)</h3>
+<p>Plan uses classic Onyxia. Forever changes are not known yet. We update after the first pull.</p>
+<p>Every raider needs the <strong>Drakefire Amulet</strong> in the bags to enter.</p>
+<p><strong>Before the pull</strong></p>
+<ul>
+<li>Kill the 4 Onyxian Warders in the tunnel. Melee wait for 1 Fire Nova, then go in.</li>
+<li>Bring: Greater Fire Protection Potion, flask, elixirs, food, health pots. Casters: mana pots and runes.</li>
+<li>Hunters: turn on <strong>Track Dragonkin</strong> now.</li>
+</ul>
+<p><strong>Her immunities</strong></p>
+<ul>
+<li><strong>TAUNT IMMUNE.</strong> Taunt, Challenging Shout and Mocking Blow do not work. Sunder Armor and other threat do work.</li>
+<li><strong>Fire immune.</strong> Mages: use Frost or Arcane.</li>
+</ul>
+<p><strong>Groups</strong></p>
+<p>G1 Tanks: MT Warrior, OT-W Warrior, OT-E Druid, Holy Priest, Resto Shaman</p>
+<p>G2 + G3 Melee: 2 Warrior, 2 Rogue, Holy Paladin each</p>
+<p>G4 Hunters · G5 Mages · G6 Warlocks · G7 Casters · G8 Healers</p>
+<h3>🔥 PHASE 1 (100% to 65%) – GROUND</h3>
+<ul>
+<li>MT runs in. Raid waits 3 sec.</li>
+<li>MT turns her SLOWLY: <strong>head to the NORTH wall, tail to the entrance.</strong> A fast turn hits the raid with Tail Sweep.</li>
+<li>MT stands with the back to the wall. Wing Buffet then does not throw the MT across the room.</li>
+<li><strong>Everyone on her SIDES.</strong></li>
+<li>Front = Flame Breath, Cleave, Wing Buffet.</li>
+<li>Tail = Tail Sweep. It throws you into the egg caves and hatches whelps.</li>
+<li>West side: G2, G4, G5, G7. East side: G3, G6, G8, G1 healers.</li>
+<li>OT-W and OT-E hit her all phase. They must be <strong>2nd and 3rd on threat.</strong></li>
+<li><strong>Knock Away</strong> cuts MT threat by 25%. DPS: watch your threat meter. Light DPS only.</li>
+<li>Save big cooldowns for Phase 2.</li>
+<li>At 65% she walks to the middle and flies. Go to your Phase 2 wedge.</li>
+</ul>
+<h3>🌬️ PHASE 2 (65% to 40%) – AIR</h3>
+<ul>
+<li>Ranged: all cooldowns. Burn her. Melee can not hit her.</li>
+<li><strong>SPREAD 8 yd.</strong> Fireball hits the target and splashes players within 8 yd. Fireball also wipes the target&#x27;s threat.</li>
+<li><strong>Whelps:</strong> big wave from BOTH caves at take-off, then small waves. OT-W holds the west cave, OT-E the east cave. G2 kills west, G3 kills east. 2 Mages per side AoE.</li>
+<li><strong>Drakes:</strong> Season of Mastery and SoD added drakes that land in Phase 2. If they land here: OT-W takes the west one, OT-E the east one.</li>
+</ul>
+<p><strong>DEEP BREATH – the calls</strong></p>
+<ul>
+<li>She hovers at spots around the room: <strong>N, NE, E, SE, S, SW, W, NW</strong> (some guides list only 6 spots, without E and W).</li>
+<li>When she flies straight ACROSS the room she breathes. Emote: <em>&quot;Onyxia takes in a deep breath...&quot;</em></li>
+<li>The fire goes from her spot to the OPPOSITE spot. It is a wide line. The middle is death.</li>
+<li>Lanes: <strong>A = N–S · B = NE–SW · C = E–W · D = NW–SE</strong></li>
+<li>RL calls: <strong>&quot;BREATH from NE&quot;</strong> = Lane B is fire. Move to the side of the lane.</li>
+<li>Stand in your wedge between the lanes, near the wall. Hunters: call her spot.</li>
+</ul>
+<h3>😱 PHASE 3 (40% to dead) – LAND AND FEAR</h3>
+<ul>
+<li>She lands in the middle. <strong>STOP DPS.</strong> This is a new pull. Her threat was reset by the Fireballs.</li>
+<li>MT drags her back to the north wall: head north, tail to the entrance. Same sides as Phase 1.</li>
+<li>RL calls <strong>&quot;GO&quot;</strong> when MT has threat.</li>
+</ul>
+<p><strong>Fear (Bellowing Roar)</strong></p>
+<ul>
+<li>Every 10 to 30 sec. The screen shakes first.</li>
+<li>MT: <strong>Fear Ward</strong> on cooldown, <strong>Berserker Rage</strong> at the shake, <strong>Tremor Totem</strong> from the G1 Shaman.</li>
+<li>If the MT is feared: she goes to the next player on threat. <strong>OT-W (2nd on threat) holds her in place.</strong> OT-E is the backup. No taunts: she is immune.</li>
+<li>MT goes back in front after the fear.</li>
+</ul>
+<p><strong>Lava and eggs</strong></p>
+<ul>
+<li>Lava cracks erupt after each fear: about 1,500 fire. Do not stand on a crack.</li>
+<li>Face the middle, not an egg cave. Fear into the eggs = 20+ whelps = wipe.</li>
+<li>Small whelp groups: OTs pick them up, ranged kill them.</li>
+<li>Healers: top up before each fear. HoTs on the MT.</li>
+<li>Fire Protection Potion now. All cooldowns. Burn her.</li>
+</ul>
+<h3>📣 CALLS + 💰 LOOT</h3>
+<p><strong>Calls:</strong> PULL · 67% (get ready) · BREATH from &lt;spot&gt; · STOP DPS (landing) · GO · FEAR</p>
+<p><strong>Loot (classic table, Wowhead, 37,762 kills)</strong></p>
+<ul>
+<li>T2 helm: about 19% each class (Paladin helm Alliance only, Shaman helm Horde only)</li>
+<li>Eskhandar&#x27;s Collar, Ring of Binding, Sapphiron Drape, Ancient Cornerstone Grimoire: about 21% each</li>
+<li>Deathbringer, Vis&#x27;kag the Bloodletter, Shard of the Scale: about 6% each</li>
+<li>Mature Black Dragon Sinew (Hunter quest): 44% · Onyxia Hide Backpack: 84%</li>
+<li><strong>Head of Onyxia</strong> (89%): quest for Dragonslayer&#x27;s Signet, Onyxia Tooth Pendant or Onyxia Blood Talisman</li>
+</ul>
+<p>Maps, loot grid and lore: revenantwow.com → Raid Strats → Onyxia</p>
+<p>Sources: warcraft.wiki.gg, Wowhead Classic guide, Icy Veins, Warcraft Tavern, Wowpedia</p>
+<h2>Loot</h2>
+<a href="raid-strats/onyxia-loot.jpg" target="_blank" rel="noopener"><img src="raid-strats/onyxia-loot.jpg" alt="Onyxia loot table" loading="lazy"></a>
+<h2>Lore</h2>
+<a href="raid-strats/onyxia-lore.jpg" target="_blank" rel="noopener"><img src="raid-strats/onyxia-lore.jpg" alt="Onyxia lore, Lady Katrana Prestor" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; <span id="yr"></span> Trade Genius, Inc. All rights reserved. Revenant is a Horde guild on WoW Forever.</div>
+    <div><a href="https://discord.gg/revenantwow" target="_blank" rel="noopener">discord.gg/revenantwow</a> &nbsp;&bull;&nbsp; <a href="mailto:mareeza@revenantwow.com">mareeza@revenantwow.com</a></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.rs-tab');
+  function show(id){
+    if(id!=='valthalak'&&id!=='onyxia')id='valthalak';
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false');});
+    document.querySelectorAll('.rs-panel').forEach(function(p){p.classList.toggle('on',p.id===id);});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.tab);show(t.dataset.tab);});});
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
+  show(location.hash.slice(1));
+  document.querySelectorAll('.rs-sub button').forEach(function(b){b.addEventListener('click',function(){
+    var ph=b.dataset.ph;
+    document.querySelectorAll('.rs-sub button').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false');});
+    document.querySelectorAll('.ph').forEach(function(d){d.hidden=d.dataset.ph!==ph;});
+  });});
+})();
+</script>
+<script>
+(function(){var n=document.getElementById('nav'),b=document.getElementById('burger'),ic=document.getElementById('bico');
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close the menu':'Open the menu');ic.setAttribute('d',o?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!n.classList.contains('open'))});
+document.getElementById('navmenu').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('click',function(e){if(!n.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+window.addEventListener('resize',function(){if(window.innerWidth>760)set(false)});})();
+</script>
+</body>
+</html>
