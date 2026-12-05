@@ -272,7 +272,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <li class="hide"><a class="link" href="index.html#apply">Apply</a></li>
       <li><a class="link" href="roster.html">Roster</a></li>
       <li class="dd"><a class="link" href="roster.html#team">Raid Teams</a><ul class="sub"><!--TEAMSNAV--><li><a href="roster.html#team-coffee-geist-team">Coffee Geist Team</a></li><li><a href="roster.html#team-peek-monday-40">Peek Monday 40-Man</a></li><li><a href="roster.html#team-zerxspeed-tuesday-20">ZerxSpeed Tuesday 20-Man</a></li><li><a href="roster.html#team-zerxspeed-wednesday-10">ZerxSpeed Wednesday 10-Man</a></li><li><a href="roster.html#team-mareeza-calling-40">Mareeza The Calling 40-Man</a></li><li><a href="roster.html#team-dalian-wednesday-20">Dalian Wednesday Progression 20-Man</a></li><li><a href="roster.html#team-peek-thursday-20">Peek Thursday Progression 20-Man</a></li><li><a href="roster.html#team-onyxia-week1-40">Week 1 Onyxia Guild Run 40-Man</a></li><!--/TEAMSNAV--></ul></li>
-      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li></ul></li>
+      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#attunement">Onyxia Attunement</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li></ul></li>
       <li><a class="link" href="addons.html">Revenant Addons</a></li>
       <li><a class="link rla" href="https://rla.revenantwow.com" target="_blank" rel="noopener">RLA</a></li>
       <li class="dli"><a class="disc" href="https://discord.gg/revenantwow" target="_blank" rel="noopener">Discord</a></li>
@@ -289,6 +289,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <button class="rs-tab" type="button" role="tab" aria-selected="true" data-tab="valthalak">Lord Valthalak</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="calling">The Calling</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="onyxia">Onyxia</button>
+      <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="attunement">Onyxia Attunement</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="consumables">Consumables</button>
     </div>
   </div>
@@ -787,6 +788,68 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <h2>Lore</h2>
 <a href="raid-strats/onyxia-lore.jpg" target="_blank" rel="noopener"><img src="raid-strats/onyxia-lore.jpg" alt="Onyxia lore, Lady Katrana Prestor" loading="lazy"></a>
     </div>
+    <div class="rs-panel" id="attunement">
+<style>
+#attunement .at-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0 18px}
+#attunement .at-tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.03)}
+#attunement .at-tile b{display:block;font-family:Cinzel,serif;font-size:1.45rem;color:#fff}
+#attunement .at-tile span{font-size:.85rem;opacity:.85}
+#attunement .at-g{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+#attunement .at-grp{background:#7a1f14;color:#fff;border:1px solid #c9341f}
+#attunement .at-solo{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+#attunement .at-table td:first-child{min-width:0;width:2.2em;text-align:center}
+#attunement .at-table td:nth-child(2){min-width:170px}
+#attunement .at-table tr.grp td{background:rgba(201,52,31,.10)}
+#attunement .at-table small{display:block;opacity:.8}
+#attunement .at-rew{color:#f0c060}
+</style>
+<h2>Onyxia Attunement: Horde Quest Chain</h2>
+<p>Every raider needs the <strong>Drakefire Amulet</strong> in the bags to enter Onyxia's Lair. The chain has 14 quests. You can start it at level 55, but all the quests are level 60. Rows in red need a group.</p>
+<div class="at-tiles">
+<div class="at-tile"><b>14 quests</b><span>from Kargath to Rexxar in Desolace</span></div>
+<div class="at-tile"><b>8 group steps</b><span>1 LBRS run, 3 UBRS runs, 4 elite drakes</span></div>
+<div class="at-tile"><b>About 58g 23s</b><span>total at level 60 (quest gold plus XP paid as gold)</span></div>
+<div class="at-tile"><b>3 item rewards</b><span>a belt or bracer, a trinket and the Drakefire Amulet</span></div>
+</div>
+
+<h3>Group runs you need</h3>
+<ul>
+<li><strong>Lower Blackrock Spire, 1 run (5 players):</strong> step 1. Do it as a party. A party quest may not give credit in a raid group.</li>
+<li><strong>Upper Blackrock Spire, 3 runs (10-player raid, the Forever maximum):</strong> Rend Blackhand (step 3), 20 Black Dragonspawn Eyes (step 7) and General Drakkisath (step 14). The chain order forces 3 separate runs: you get each quest only after the step before it. Eyes drop only while you have the quest.</li>
+<li><strong>4 elite drakes, 3 to 5 players each:</strong> Scryer, Somnus, Chronalis and Axtroz (steps 9 to 12). Axtroz has red dragonkin around him: bring 5.</li>
+</ul>
+
+<h3>The quests in order</h3>
+<div style="overflow-x:auto"><table class="rs-table at-table">
+<thead><tr><th>#</th><th>Quest</th><th>What to do</th><th>Group</th><th>Reward</th></tr></thead>
+<tbody>
+<tr class="grp"><td>1</td><td><strong>Warlord's Command</strong><small>Warlord Goretooth, Kargath, Badlands</small></td><td>In Lower Blackrock Spire, kill Highlord Omokk, War Master Voone and Overlord Wyrmthalak. Loot the Important Blackrock Documents (on the floor at one of 4 spots). Back to Goretooth.</td><td><span class="at-g at-grp">LBRS · 5-man party</span></td><td class="at-rew">1g 80s · 8,300 XP · +150 Orgrimmar<small>Choose one: Wyrmthalak's Shackles, Omokk's Girth Restrainer, Halycon's Muzzle, Vosh'gajin's Strand, Voone's Vice Grips</small></td></tr>
+<tr><td>2</td><td><strong>Eitrigg's Wisdom</strong><small>Goretooth, then Thrall, Orgrimmar</small></td><td>Talk to Eitrigg in Thrall's chamber, then to Thrall.</td><td><span class="at-g at-solo">Solo</span></td><td class="at-rew">6,600 XP</td></tr>
+<tr class="grp"><td>3</td><td><strong>For The Horde!</strong><small>Thrall, Orgrimmar</small></td><td>Kill Warchief Rend Blackhand in Upper Blackrock Spire. Bring his head to Thrall.</td><td><span class="at-g at-grp">UBRS · 10-man raid</span></td><td class="at-rew">2g 70s · 10,900 XP<small>Choose one trinket: Mark of Tyranny, Eye of the Beast, Blackhand's Breadth</small></td></tr>
+<tr><td>4</td><td><strong>What the Wind Carries</strong><small>Thrall</small></td><td>Listen to Thrall's story to the end.</td><td><span class="at-g at-solo">Solo</span></td><td class="at-rew">650 XP</td></tr>
+<tr><td>5</td><td><strong>The Champion of the Horde</strong><small>Thrall, then Rexxar</small></td><td>Find Rexxar. He walks the road in Desolace, toward Feralas.</td><td><span class="at-g at-solo">Solo</span></td><td class="at-rew">3,650 XP</td></tr>
+<tr><td>6</td><td><strong>The Testament of Rexxar</strong><small>Rexxar, then Myranda the Hag</small></td><td>Take Rexxar's Testament to Myranda the Hag at Sorrow Hill, south of Andorhal, Western Plaguelands.</td><td><span class="at-g at-solo">Solo</span></td><td class="at-rew">4,950 XP</td></tr>
+<tr class="grp"><td>7</td><td><strong>Oculus Illusions</strong><small>Myranda the Hag</small></td><td>Collect 20 Black Dragonspawn Eyes from black dragonspawn in Upper Blackrock Spire.</td><td><span class="at-g at-grp">UBRS · 10-man raid</span></td><td class="at-rew">6,600 XP</td></tr>
+<tr><td>8</td><td><strong>Emberstrife</strong><small>Myranda, then Emberstrife</small></td><td>Go to Emberstrife's Den in the Wyrmbog, Dustwallow Marsh. Wear the Amulet of Draconic Subversion and talk to Emberstrife. He gives the 4 skull quests.</td><td><span class="at-g at-solo">Solo, careful</span><small>Elite dragonkin on the way</small></td><td class="at-rew">5,450 XP</td></tr>
+<tr class="grp"><td>9</td><td><strong>The Test of Skulls, Scryer</strong><small>Emberstrife</small></td><td>Kill Scryer, the blue drake, in a cave near Mazthoril, Winterspring. Bring the skull.</td><td><span class="at-g at-grp">Elite · 3 to 5</span></td><td class="at-rew">6,600 XP</td></tr>
+<tr class="grp"><td>10</td><td><strong>The Test of Skulls, Somnus</strong><small>Emberstrife</small></td><td>Kill Somnus, the green drake. He walks south of the Sunken Temple, Swamp of Sorrows.</td><td><span class="at-g at-grp">Elite · 3 to 5</span></td><td class="at-rew">7,250 XP</td></tr>
+<tr class="grp"><td>11</td><td><strong>The Test of Skulls, Chronalis</strong><small>Emberstrife</small></td><td>Kill Chronalis, the bronze drake, at the entrance to the Caverns of Time, Tanaris.</td><td><span class="at-g at-grp">Elite · 3 to 5</span></td><td class="at-rew">6,600 XP</td></tr>
+<tr class="grp"><td>12</td><td><strong>The Test of Skulls, Axtroz</strong><small>Emberstrife, after the 3 skulls above</small></td><td>Kill Axtroz, the red drake, on the road to Grim Batol, Wetlands. Red dragonkin guard him.</td><td><span class="at-g at-grp">Elite · 5 players</span></td><td class="at-rew">6,600 XP</td></tr>
+<tr><td>13</td><td><strong>Ascension...</strong><small>Emberstrife, then Rexxar</small></td><td>Take the Dull Drakefire Amulet to Rexxar in Desolace.</td><td><span class="at-g at-solo">Solo</span></td><td class="at-rew">5,450 XP</td></tr>
+<tr class="grp"><td>14</td><td><strong>Blood of the Black Dragon Champion</strong><small>Rexxar</small></td><td>Kill General Drakkisath in Upper Blackrock Spire. Loot the Blood of the Black Dragon Champion. Back to Rexxar.</td><td><span class="at-g at-grp">UBRS · 10-man raid</span></td><td class="at-rew">9,950 XP<small><strong>Drakefire Amulet:</strong> +10 Stamina, +15 Fire Resistance, opens Onyxia's Lair</small></td></tr>
+</tbody></table></div>
+
+<h3>Total rewards</h3>
+<div style="overflow-x:auto"><table class="rs-table">
+<tbody>
+<tr><td>Quest gold</td><td>4g 50s (Warlord's Command 1g 80s, For The Horde! 2g 70s)</td></tr>
+<tr><td>Experience</td><td>89,550 XP for the 14 quests</td></tr>
+<tr><td>At level 60</td><td>The XP is paid as gold: about 53g 73s. <strong>Total at level 60: about 58g 23s.</strong></td></tr>
+<tr><td>Items</td><td>One LBRS belt or bracer (step 1), one trinket (step 3) and the Drakefire Amulet (step 14)</td></tr>
+<tr><td>Reputation</td><td>+150 Orgrimmar (step 1)</td></tr>
+</tbody></table></div>
+<p class="rs-note">Gold and XP are the Classic quest values (classicdb.ch and warcraft.wiki.gg). Some Forever guides show other XP numbers for step 3. Check the quest window in game. Quest order and group sizes: Warcraft Tavern, wow.gg and classicwowforever.com Forever guides (Dec 2026).</p>
+    </div>
     <div class="rs-panel" id="consumables">
 
 <h2>Consumables by Class</h2>
@@ -813,7 +876,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
   var tabs=document.querySelectorAll('.rs-tab');
   function show(id){
     if(id.indexOf('valthalak-')===0)id='valthalak';
-    if(['valthalak','calling','onyxia','consumables'].indexOf(id)<0)id='valthalak';
+    if(['valthalak','calling','onyxia','attunement','consumables'].indexOf(id)<0)id='valthalak';
     tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false');});
     document.querySelectorAll('.rs-panel').forEach(function(p){p.classList.toggle('on',p.id===id);});
   }
