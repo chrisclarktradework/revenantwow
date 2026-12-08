@@ -251,7 +251,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
         </div>
         <div class="field">
           <label for="discord">Discord username <span class="req">*</span></label>
-          <input type="text" id="discord" name="Discord" required maxlength="60" autocomplete="off" placeholder="so we can reply to you">
+          <input type="text" id="discord" name="Discord" required minlength="2" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="e.g. mareeza">
+          <small class="hint" style="display:block;color:var(--muted);font-size:12px;margin-top:4px">Your Discord <b>username</b>, not your character name. In Discord, click your picture at the bottom left to see it. You must be in the <a href="https://discord.gg/revenantwow" target="_blank" rel="noopener">Revenant Discord</a> first.</small>
         </div>
       </div>
 
@@ -414,6 +415,9 @@ form.addEventListener('submit', async function(e){
   const times = [...form.querySelectorAll('input[name="Preferred time"]:checked')].map(i => i.value);
   if (!form.checkValidity()) { form.reportValidity(); return; }
   if (times.length === 0) { setStatus('Select at least one preferred time of play.', 'bad'); return; }
+  const dEl = document.getElementById('discord');
+  dEl.value = dEl.value.trim().replace(/^@+/, '').replace(/#\d{1,4}$/, '').trim();
+  if (/#\d/.test(dEl.value) || dEl.value.length < 2 || dEl.value.length > 32) { setStatus('Enter your Discord username (2 to 32 characters, no #1234 tag).', 'bad'); dEl.focus(); return; }
 
   const v = id => document.getElementById(id).value.trim();
   const priority = form.querySelector('input[name="Priority"]:checked').value;
@@ -429,6 +433,13 @@ form.addEventListener('submit', async function(e){
     if (r.ok) {
       form.reset();
       setStatus('Application sent. An officer will contact you on Discord.', 'ok');
+    } else if (r.status === 422) {
+      let j = {}; try { j = await r.json(); } catch (x) {}
+      const dEl = document.getElementById('discord');
+      if (j.error === 'discord_many') setStatus('More than one member of the Revenant Discord uses that name. Enter your Discord username instead (click your picture at the bottom left in Discord to see it).', 'bad');
+      else if (j.error === 'discord_format') setStatus('Enter your Discord username (2 to 32 characters).', 'bad');
+      else setStatus('We cannot find "' + dEl.value + '" in the Revenant Discord. Join at discord.gg/revenantwow, then check your username (click your picture at the bottom left in Discord) and send again.', 'bad');
+      dEl.focus();
     } else if (r.status === 429) {
       setStatus('Too many applications from this connection. Try again in 10 minutes.', 'bad');
     } else {
