@@ -312,7 +312,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <li class="hide"><a class="link" href="index.html#apply">Apply</a></li>
       <li><a class="link" href="roster.html">Roster</a></li>
       <li class="dd"><a class="link" href="roster.html#team">Raid Teams</a><ul class="sub"><!--TEAMSNAV--><li><a href="roster.html#team-coffee-geist-team">Coffee Geist Team</a></li><li><a href="roster.html#team-peek-monday-40">Peek Monday 40-Man</a></li><li><a href="roster.html#team-zerxspeed-tuesday-20">ZerxSpeed Tuesday 20-Man</a></li><li><a href="roster.html#team-zerxspeed-wednesday-10">ZerxSpeed Wednesday 10-Man</a></li><li><a href="roster.html#team-mareeza-calling-40">Mareeza The Calling 40-Man</a></li><li><a href="roster.html#team-dalian-wednesday-20">Dalian Wednesday Progression 20-Man</a></li><li><a href="roster.html#team-peek-thursday-20">Peek Thursday Progression 20-Man</a></li><li><a href="roster.html#team-onyxia-week1-40">Week 1 Onyxia Guild Run 40-Man</a></li><li><a href="roster.html#team-onyxia-day1-40">Onyxia Day 1 Guild Run 40-Man</a></li><li><a href="roster.html#team-ony-attune-tuesday-10">Last Chance Onyxia Attunement 10-Man</a></li><li><a href="roster.html#team-hojers-friday-10">Mister Hojer&#x27;s Neighborhood Friday 10-Man</a></li><li><a href="roster.html#team-hojers-saturday-20">Mister Hojer&#x27;s Neighborhood Saturday 20-Man</a></li><li><a href="roster.html#team-sovamere-sunday-10">Sovamere&#x27;s Sloppy Seconds Sunday 10-Man</a></li><!--/TEAMSNAV--></ul></li>
-      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#attunement">Onyxia Attunement</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li></ul></li>
+      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#hyjal">Hyjal Summit</a></li><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#attunement">Onyxia Attunement</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li></ul></li>
       <li><a class="link" href="addons.html">Revenant Addons</a></li>
       <li><a class="link rla" href="https://rla.revenantwow.com" target="_blank" rel="noopener">RLA</a></li>
       <li class="dli"><a class="disc" href="https://discord.gg/revenantwow" target="_blank" rel="noopener">Discord</a></li>
@@ -326,7 +326,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
     <h1>Raid Strats</h1>
     <p>Layouts, strategy, loot and lore for Revenant raids. Click an image to open it full size.</p>
     <div class="rs-tabs" role="tablist">
-      <button class="rs-tab" type="button" role="tab" aria-selected="true" data-tab="valthalak">Lord Valthalak</button>
+      <button class="rs-tab" type="button" role="tab" aria-selected="true" data-tab="hyjal">Hyjal Summit</button>
+      <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="valthalak">Lord Valthalak</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="calling">The Calling</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="onyxia">Onyxia</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="attunement">Onyxia Attunement</button>
@@ -338,7 +339,224 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <main>
 <section>
   <div class="wrap">
-<div class="rs-panel on" id="valthalak">
+<div class="rs-panel on" id="hyjal">
+<style>
+#hyjal .hj-top{margin:0 0 6px;font-family:Cinzel,serif;color:#fff;font-size:1.9rem}
+#hyjal .hj-facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:16px 0 6px}
+#hyjal .hj-fact{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+#hyjal .hj-fact b{display:block;font-family:Cinzel,serif;font-size:1.45rem;color:var(--ember2);line-height:1.15}
+#hyjal .hj-fact span{color:var(--muted);font-size:.85rem}
+#hyjal .hj-box{margin:22px 0 8px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:18px 18px 12px}
+#hyjal .hj-box h2{margin:0 0 4px}
+#hyjal .hj-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start;margin:8px 0}
+#hyjal .hj-l b{display:block;font-size:.92rem;color:var(--steel)}
+#hyjal .hj-l small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+#hyjal .hj-b{position:relative;height:26px;background:rgba(255,255,255,.025);border-radius:5px}
+#hyjal .hj-c{font-size:.76rem;color:var(--muted);margin-top:3px;line-height:1.35}
+#hyjal .hj-c b{font-weight:600}
+#hyjal .hj-k{position:absolute;top:4px;bottom:4px;width:4px;margin-left:-2px;border-radius:2px}
+#hyjal .hj-w{position:absolute;top:4px;bottom:4px;border-radius:3px}
+#hyjal .k-ws{background:#e8593a}#hyjal .k-fn{background:#8fd18f}#hyjal .k-er{background:#c9a15a}#hyjal .k-hw{background:#5cc8ff}#hyjal .k-hx{background:#fff}#hyjal .k-th{background:rgba(143,209,143,.28);left:0;width:100%}
+#hyjal .hj-ax .hj-b{height:16px;background:none}
+#hyjal .hj-ax span{position:absolute;transform:translateX(-50%);font-size:.75rem;color:var(--muted)}
+#hyjal .hj-ax span:first-child{transform:none}#hyjal .hj-ax span:last-child{transform:translateX(-100%)}
+#hyjal .hj-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:14px}
+#hyjal .hj-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+#hyjal .hj-card h3{margin:0 0 4px}
+#hyjal .hj-when{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+#hyjal .hj-card dl{margin:0}#hyjal .hj-card dt{font-weight:700;color:var(--ember2);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+#hyjal .hj-card dd{margin:2px 0 0;line-height:1.5}
+#hyjal .hj-role{border-top:3px solid var(--ember2)}
+#hyjal .hj-scroll{overflow-x:auto}
+#hyjal .hj-table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:.92rem}
+#hyjal .hj-table th,#hyjal .hj-table td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+#hyjal .hj-table th{background:rgba(201,52,31,.25);color:#fff;font-family:Cinzel,serif;font-weight:600}
+#hyjal .hj-map{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px}
+#hyjal .hj-map svg{width:100%;height:auto;display:block;max-width:860px;margin:0 auto}
+#hyjal .hj-sec{margin-top:34px}#hyjal .hj-sec h2{margin-top:0}
+@media(max-width:700px){#hyjal .hj-row{grid-template-columns:1fr;gap:4px}#hyjal .hj-ax .hj-l{display:none}}
+</style>
+<div class="rs-sub" role="tablist">
+<button type="button" role="tab" aria-selected="true" data-ph="hb1">1 &middot; Bandalar</button></div>
+<p class="rs-note">Hyjal Summit: 20 players, 13 bosses. We add a boss tab after each strategy is ready.</p>
+<div class="ph" data-ph="hb1">
+<h2 class="hj-top">Bandalar, Summit Guardian</h2>
+<p>First boss of Hyjal Summit. He stands on the Rootspire, a round stone platform. The fight has one phase. One cycle of 60 seconds repeats until he is dead.</p>
+<div class="hj-facts">
+<div class="hj-fact"><b>1.88 M</b><span>Boss health</span></div>
+<div class="hj-fact"><b>2:30 to 3:45</b><span>Usual kill time</span></div>
+<div class="hj-fact"><b>7 Treants</b><span>Each wave, each minute. About 35,000 health each</span></div>
+<div class="hj-fact"><b>4 healers</b><span>In all top 10 speed kills</span></div>
+<div class="hj-fact"><b>Nature</b><span>All his spell damage</span></div>
+</div>
+<h2>The Short Version</h2>
+<ul>
+<li><strong>Only the main tank stands in front of him.</strong> Wild Slash hits a 15 yd cone for about 6,300 Nature damage.</li>
+<li><strong>Paladins take the Treants.</strong> 7 Treants come each minute. Gather them next to the melee. Kill them with cleave and AoE before the next wave.</li>
+<li><strong>Dispel Entangling Roots immediately.</strong> 5 players are rooted. It is a Magic effect.</li>
+<li><strong>Heaven's Wrath: 3 marked players run out.</strong> You have 6 seconds. Stay more than 10 yd from all other players until it explodes.</li>
+<li><strong>Melee: watch your health.</strong> Thorns Aura hits you for about 150 Nature damage each time you hit him. It is the largest damage source in the fight.</li>
+<li><strong>Below 10%: all damage on the boss.</strong> The Treants go away when he dies.</li>
+</ul>
+
+<div class="hj-box">
+<h2>Boss Ability Timeline</h2>
+<p class="rs-note">The first 3 minutes of a kill. Times are from two logged kills (2:27 and 2:42) and agree to about 3 s. The cycle repeats each 60 s.</p>
+<div class="hj-row"><div class="hj-l"><b>Wild Slash</b><small>1 s cast. 3 times each minute.</small></div><div><div class="hj-b"><i class="hj-k k-ws" style="left:8.33%"></i><i class="hj-k k-ws" style="left:18.33%"></i><i class="hj-k k-ws" style="left:29.44%"></i><i class="hj-k k-ws" style="left:41.67%"></i><i class="hj-k k-ws" style="left:51.67%"></i><i class="hj-k k-ws" style="left:63.33%"></i><i class="hj-k k-ws" style="left:75.56%"></i><i class="hj-k k-ws" style="left:85.56%"></i><i class="hj-k k-ws" style="left:96.67%"></i></div><div class="hj-c">Counter: boss faces away from the raid. Main tank above 6,500 health before each cast. <b style="color:#C69B6D">Warrior</b> or <b style="color:#FF7C0A">Druid</b> main tank uses a Greater Nature Protection Potion.</div></div></div>
+<div class="hj-row"><div class="hj-l"><b>Force of Nature</b><small>9 s of casts. 7 Treants run in.</small></div><div><div class="hj-b"><i class="hj-w k-fn" style="left:11.11%;width:5%"></i><i class="hj-w k-fn" style="left:45%;width:5%"></i><i class="hj-w k-fn" style="left:78.89%;width:5%"></i></div><div class="hj-c">Counter: <b style="color:#F48CBA">Paladin</b> Consecration next to the melee. All cleave and AoE on the pile. <b style="color:#AAD372">Hunter</b> Frost Trap on the pile. Engineers use Goblin Sapper Charges.</div></div></div>
+<div class="hj-row"><div class="hj-l"><b>Entangling Roots</b><small>3 s cast. 5 players. Magic.</small></div><div><div class="hj-b"><i class="hj-k k-er" style="left:27.22%"></i><i class="hj-k k-er" style="left:61.11%"></i><i class="hj-k k-er" style="left:95%"></i></div><div class="hj-c">Counter: <b style="color:#FFFFFF">Priest</b> Dispel Magic and <b style="color:#F48CBA">Paladin</b> Cleanse. Heaven's Wrath comes 3 s later, so dispel fast.</div></div></div>
+<div class="hj-row"><div class="hj-l"><b>Heaven's Wrath</b><small>2 s cast. 3 marks. Explodes 6 s later (white).</small></div><div><div class="hj-b"><i class="hj-w k-hw" style="left:28.89%;width:3.33%"></i><i class="hj-k k-hx" style="left:32.22%"></i><i class="hj-w k-hw" style="left:62.22%;width:3.33%"></i><i class="hj-k k-hx" style="left:65.56%"></i><i class="hj-w k-hw" style="left:96.11%;width:3.33%"></i><i class="hj-k k-hx" style="left:99.44%"></i></div><div class="hj-c">Counter: marked players run more than 10 yd from all players. Go left, right or back. It can not be dispelled. Healers top up the marked players.</div></div></div>
+<div class="hj-row"><div class="hj-l"><b>Thorns Aura</b><small>All fight. Hits each melee attacker.</small></div><div><div class="hj-b"><i class="hj-w k-th"></i></div><div class="hj-c">Counter: <b style="color:#0070DD">Shaman</b> Chain Heal and Nature Resistance Totem on the melee. <b style="color:#FFFFFF">Priest</b> Prayer of Healing. Melee step out and bandage at low health.</div></div></div>
+<div class="hj-row hj-ax"><div class="hj-l"></div><div class="hj-b"><span style="left:0">0:00</span><span style="left:16.67%">0:30</span><span style="left:33.33%">1:00</span><span style="left:50%">1:30</span><span style="left:66.67%">2:00</span><span style="left:83.33%">2:30</span><span style="left:100%">3:00</span></div></div>
+</div>
+
+<div class="hj-sec">
+<h2>Positions</h2>
+<div class="hj-map">
+<svg viewBox="0 0 860 600" role="img" aria-label="Bandalar position diagram: boss at the north rim facing out, main tank in front, melee behind, Paladin and Treant pile on the west side, ranged and healers in the middle, three Heaven's Wrath run out spots">
+<defs><marker id="hjar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5cc8ff"/></marker><marker id="hjag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8fd18f"/></marker></defs>
+<circle cx="430" cy="310" r="250" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+<text x="430" y="24" text-anchor="middle" fill="#9aa3ad" font-size="14">NORTH RIM</text>
+<path d="M430 118 L345 20 A130 130 0 0 1 515 20 Z" fill="rgba(232,89,58,.28)" stroke="#e8593a" stroke-dasharray="6 5"/>
+<text x="560" y="52" fill="#e8593a" font-size="14" font-weight="700">Wild Slash cone, 15 yd</text>
+<text x="560" y="70" fill="#9aa3ad" font-size="13">Main tank only</text>
+<circle cx="430" cy="78" r="15" fill="#C69B6D" stroke="#000"/><text x="430" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#000">MT</text>
+<path d="M430 96 L452 140 L408 140 Z" fill="#c9341f" stroke="#fff" stroke-width="2"/><text x="430" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">B</text>
+<text x="472" y="128" fill="#fff" font-size="14" font-weight="700">Bandalar faces out</text>
+<g fill="#FFF468" stroke="#000"><circle cx="400" cy="172" r="11"/><circle cx="430" cy="180" r="11"/><circle cx="460" cy="172" r="11"/><circle cx="415" cy="200" r="11"/><circle cx="445" cy="200" r="11"/></g>
+<text x="482" y="196" fill="#FFF468" font-size="14" font-weight="700">Melee, behind him</text>
+<circle cx="335" cy="170" r="40" fill="rgba(143,209,143,.16)" stroke="#8fd18f" stroke-dasharray="5 4"/>
+<circle cx="335" cy="170" r="15" fill="#F48CBA" stroke="#000"/><text x="335" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#000">PAL</text>
+<text x="178" y="150" fill="#F48CBA" font-size="14" font-weight="700" text-anchor="middle">Paladin and</text><text x="178" y="168" fill="#F48CBA" font-size="14" font-weight="700" text-anchor="middle">Treant pile</text>
+<g stroke="#8fd18f" stroke-width="2.5" fill="none" marker-end="url(#hjag)"><path d="M70 250 L285 185"/><path d="M120 470 L310 215"/><path d="M760 200 L380 165" stroke-dasharray="7 6"/><path d="M700 500 L365 200" stroke-dasharray="7 6"/></g>
+<text x="52" y="272" fill="#8fd18f" font-size="13">Treants</text><text x="730" y="190" fill="#8fd18f" font-size="13">Treants</text><text x="92" y="492" fill="#8fd18f" font-size="13">Treants</text><text x="690" y="522" fill="#8fd18f" font-size="13">Treants</text>
+<ellipse cx="430" cy="300" rx="120" ry="52" fill="rgba(63,199,235,.12)" stroke="#3FC7EB" stroke-dasharray="5 4"/>
+<text x="430" y="296" text-anchor="middle" fill="#3FC7EB" font-size="14" font-weight="700">Ranged and healers</text><text x="430" y="315" text-anchor="middle" fill="#9aa3ad" font-size="13">Behind the melee, not in front of him</text>
+<g stroke="#5cc8ff" stroke-width="3" fill="none" marker-end="url(#hjar)"><path d="M320 320 L238 372"/><path d="M540 320 L622 372"/><path d="M430 354 L430 448"/></g>
+<g fill="rgba(92,200,255,.14)" stroke="#5cc8ff" stroke-width="2"><circle cx="205" cy="395" r="38"/><circle cx="655" cy="395" r="38"/><circle cx="430" cy="490" r="38"/></g>
+<g fill="#5cc8ff" font-size="13" font-weight="700" text-anchor="middle"><text x="205" y="392">Mark</text><text x="205" y="408">left</text><text x="655" y="392">Mark</text><text x="655" y="408">right</text><text x="430" y="487">Mark</text><text x="430" y="503">back</text></g>
+<text x="430" y="588" text-anchor="middle" fill="#9aa3ad" font-size="13">Heaven's Wrath: each marked player goes to a different spot, more than 10 yd from all players. Come back after it explodes.</text>
+</svg>
+</div>
+<p class="rs-note">Example layout. It is not to scale. Wait at the south edge until the main tank has turned him.</p>
+</div>
+
+<div class="hj-sec">
+<h2>What Each Role Does</h2>
+<div class="hj-grid">
+<div class="hj-card hj-role"><h3>Tanks</h3><div class="hj-when">1 main tank on the boss · Paladins on the Treants · 1 backup tank</div>
+<ul>
+<li><strong>Main tank (<span style="color:#C69B6D">Warrior</span> or <span style="color:#FF7C0A">Druid</span>):</strong> run in first. Take him to the north rim. Turn him to face out, away from the raid. Do not turn him after that.</li>
+<li>Wild Slash comes at about 0:15 and then about each 20 s. It is about 6,300 Nature damage before resistance. Be above 6,500 health before each cast.</li>
+<li>His melee hit is about 1,900 to 2,300 on a tank. Drink a Greater Nature Protection Potion before the pull.</li>
+<li><strong><span style="color:#F48CBA">Paladins</span> on the Treants:</strong> stand on the west side, next to the melee. Never stand in front of him. Put Consecration down at 0:20, 1:20 and 2:20. Gather all 7 Treants into one pile.</li>
+<li>A Treant hits a tank for about 600 to 950. 7 Treants together is a lot of damage. Use a cooldown if the pile is slow to die.</li>
+<li><strong>Backup tank:</strong> taunt loose Treants and bring them to the pile. Take the boss if the main tank dies. Do damage for the remaining time.</li>
+<li>Below 10%: hold the last Treants. Do not kill them.</li>
+</ul></div>
+<div class="hj-card hj-role"><h3>Melee</h3><div class="hj-when">Behind the boss</div>
+<ul>
+<li>Wait at the south edge until he is turned. Then stand behind him. Never stand in front of him.</li>
+<li><strong>Thorns Aura:</strong> each hit on him costs you about 150 health. Fast attackers take the most damage. Watch your health bar.</li>
+<li>Below 40% health: stop your attacks on him, step back and use a bandage or a Healthstone. You can hit the Treants while you wait.</li>
+<li><strong>Treants:</strong> when they are in the pile next to you, cleave them (Whirlwind, Cleave, Blade Flurry). Do not run after a Treant. The wave must be dead before the next wave.</li>
+<li><strong>Heaven's Wrath on you:</strong> run out to your spot. Come back after it explodes.</li>
+<li><strong>Rooted:</strong> continue your attacks if you can reach a target. Call for a dispel if you also have Heaven's Wrath.</li>
+<li>Below 10%: boss only.</li>
+</ul></div>
+<div class="hj-card hj-role"><h3>Ranged</h3><div class="hj-when">Behind the melee, inside the circle</div>
+<ul>
+<li>Wait at the south edge until he is turned. Then stand behind the melee. Stay in range of the healers. Never stand in front of him.</li>
+<li><strong>You are the main boss damage.</strong> Thorns Aura does not hit ranged attacks.</li>
+<li><strong>Treants:</strong> wait until the Paladin has them in Consecration. Then AoE the pile (Blizzard, Arcane Explosion, Rain of Fire, Chain Lightning, Multi-Shot, Hurricane). Go back to the boss when they are dead.</li>
+<li><strong>Heaven's Wrath on you:</strong> run out to your spot, more than 10 yd from all players. You have 6 s. Come back after it explodes.</li>
+<li><span style="color:#AAD372">Hunters</span>: Frost Trap on the Treant pile. <span style="color:#3FC7EB">Mages</span>: Frost Nova on loose Treants.</li>
+<li>Below 10%: boss only.</li>
+</ul></div>
+<div class="hj-card hj-role"><h3>Healers</h3><div class="hj-when">4 healers, or 5 for a first kill</div>
+<ul>
+<li><strong>1 healer on the main tank.</strong> Have the tank above 6,500 health before each Wild Slash.</li>
+<li><strong>1 healer on the Treant Paladin</strong> from 0:20, 1:20 and 2:20 until the wave is dead.</li>
+<li><strong>2 or 3 healers on the melee.</strong> Thorns Aura was 44% and 58% of all damage taken in the two logged kills. Chain Heal and Prayer of Healing are best.</li>
+<li><strong>Dispel Entangling Roots</strong> at 0:49, 1:50 and 2:50. <span style="color:#FFFFFF">Priests</span> use Dispel Magic. <span style="color:#F48CBA">Paladins</span> use Cleanse. Dispel a player who also has Heaven's Wrath first.</li>
+<li><strong>Heaven's Wrath:</strong> the 3 marked players each take about 3,200 to 3,500 Nature damage 6 s after the mark. Top them up or shield them before it explodes.</li>
+<li><span style="color:#0070DD">Shamans</span>: Nature Resistance Totem in the melee groups. It does not stack with Aspect of the Wild.</li>
+<li>If you are marked, run out too. Do not stay in the group.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="hj-sec">
+<h2>Boss Abilities and Counters</h2>
+<p class="rs-note">Damage numbers are from two logged kills on 9 Dec 2026. "Before resistance" is the full hit. Nature resistance decreased most hits by 10% to 40%.</p>
+<div class="hj-grid">
+<div class="hj-card"><h3>Wild Slash</h3><div class="hj-when">1 s cast · about each 20 s · first at 0:15</div>
+<dl><dt>Does</dt><dd>About 6,300 Nature damage before resistance to all players in a 15 yd cone in front of him. The tank took 3,800 to 5,700 after resistance.</dd>
+<dt>Counter</dt><dd>He faces away from the raid at all times. Only the main tank is in front. Tank is above 6,500 health before each cast. Greater Nature Protection Potion on the tank.</dd></dl></div>
+<div class="hj-card"><h3>Force of Nature</h3><div class="hj-when">Starts at 0:20 · then each 60 s · about 9 s</div>
+<dl><dt>Does</dt><dd>Summons 7 Treants. They run in from many sides. Each Treant has about 35,000 health and hits for about 600 to 950. Treant hits were 18% to 20% of all damage taken.</dd>
+<dt>Counter</dt><dd>Paladins gather them next to the melee with Consecration. Cleave and AoE the pile. Kill the wave before the next wave. The Treants go away when the boss dies.</dd></dl></div>
+<div class="hj-card"><h3>Entangling Roots</h3><div class="hj-when">3 s cast · 0:49, then each 60 s</div>
+<dl><dt>Does</dt><dd>Roots 5 players for about 10 s. It is a Magic effect. Heaven's Wrath comes 3 s later, so a rooted player with a mark can not run out.</dd>
+<dt>Counter</dt><dd>Priest Dispel Magic and Paladin Cleanse immediately. In one kill all 5 were free in 2 to 4 s.</dd></dl></div>
+<div class="hj-card"><h3>Heaven's Wrath</h3><div class="hj-when">2 s cast · 0:52, then each 60 s · explodes 6 s later</div>
+<dl><dt>Does</dt><dd>Marks 3 players. After 6 s each mark explodes for about 3,200 to 3,500 Nature damage before resistance. It hits the marked player and all players in 10 yd. It can not be dispelled.</dd>
+<dt>Counter</dt><dd>Marked players run out, each to a different spot. In one kill the raid stayed together and 13 players were hit by each cast. In the other kill only the 3 marked players were hit.</dd></dl></div>
+<div class="hj-card"><h3>Thorns Aura</h3><div class="hj-when">All fight · passive</div>
+<dl><dt>Does</dt><dd>About 150 to 165 Nature damage to a player each time that player hits him in melee. It was the largest damage source in the two kills: 257,000 and 275,000 damage.</dd>
+<dt>Counter</dt><dd>Group heals on the melee. Nature Resistance Totem or Aspect of the Wild. Melee step out at low health. Ranged do most of the boss damage.</dd></dl></div>
+<div class="hj-card"><h3>Tranquility and Barkskin</h3><div class="hj-when">In the game files · not cast in the two logged kills</div>
+<dl><dt>Does</dt><dd>Tranquility heals him and the Treants near him. Barkskin gives him a damage shield.</dd>
+<dt>Counter</dt><dd>If you see a Tranquility cast bar, try a kick or a stun. Tell the raid lead so we can update this page.</dd></dl></div>
+</div>
+</div>
+
+<div class="hj-sec">
+<h2>Raid Lead Calls</h2>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>Time</th><th>Boss does</th><th>Call</th></tr></thead><tbody>
+<tr><td>0:00</td><td>Pull</td><td>"Tank in. All wait at the south edge."</td></tr>
+<tr><td>0:15</td><td>Wild Slash</td><td>"Turned. Go."</td></tr>
+<tr><td>0:20</td><td>Force of Nature, 7 Treants</td><td>"Treants. Paladins pick up. AoE the pile."</td></tr>
+<tr><td>0:33</td><td>Wild Slash</td><td>&nbsp;</td></tr>
+<tr><td>0:49</td><td>Entangling Roots, 5 players</td><td>"Roots. Dispel."</td></tr>
+<tr><td>0:52</td><td>Heaven's Wrath, 3 marks</td><td>"Marks out. Left, right, back."</td></tr>
+<tr><td>0:53</td><td>Wild Slash</td><td>&nbsp;</td></tr>
+<tr><td>0:58</td><td>Heaven's Wrath explodes</td><td>"Marks back in."</td></tr>
+<tr><td>1:15 and on</td><td>The cycle repeats each 60 s</td><td>Same calls at 1:20, 1:50, 1:52 and at 2:20, 2:50, 2:52.</td></tr>
+<tr><td>10%</td><td>&nbsp;</td><td>"Boss only. Tanks hold the Treants."</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="hj-sec">
+<h2>Consumables for Bandalar</h2>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>Who</th><th>Item</th><th>Why</th></tr></thead><tbody>
+<tr><td>Tanks and melee</td><td>Greater Nature Protection Potion</td><td>Absorbs 1,950 to 3,250 Nature damage. Tank: before the pull. Melee: when Thorns Aura has you low.</td></tr>
+<tr><td>All</td><td>Healthstone, Heavy Runecloth Bandage, Major Healing Potion</td><td>Thorns Aura and Heaven's Wrath damage.</td></tr>
+<tr><td>All</td><td>Natural flask or Elixir of Greater Fortitude, Stamina food</td><td>More health for Wild Slash and Heaven's Wrath. A Natural flask gives +30 Stamina and stays after death.</td></tr>
+<tr><td>Engineers</td><td>Goblin Sapper Charge</td><td>Treant pile. 11 were used in one logged kill.</td></tr>
+<tr><td>Healers</td><td>Major Mana Potion, Dark Rune or Demonic Rune</td><td>The fight is heavy on healing for all 3 minutes.</td></tr>
+</tbody></table></div>
+<p class="rs-note">World buffs drop when you enter the raid. See the <a href="#consumables">Consumables</a> tab for the list by class.</p>
+</div>
+
+<div class="hj-sec">
+<h2>Loot</h2>
+<p class="rs-note">The server does not show the loot table. Two guide sites list different items for Bandalar. These are not confirmed. Raid epics are item level 65 and bind on pickup.</p>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>Item</th><th>Slot</th><th>Listed by</th></tr></thead><tbody>
+<tr><td>Bandalar's Grasp</td><td>One-Hand, Fist Weapon</td><td>umbralmarket.com</td></tr>
+<tr><td>Vest of the Lightless Sky</td><td>Chest, Leather</td><td>umbralmarket.com</td></tr>
+<tr><td>Grovewalker Treads</td><td>Feet, Leather</td><td>umbralmarket.com</td></tr>
+<tr><td>Drape of the Black Thorn</td><td>Back</td><td>classicwowforever.com</td></tr>
+<tr><td>Wildkeeper's Cord</td><td>Waist, Leather</td><td>classicwowforever.com</td></tr>
+<tr><td>Votive Ring</td><td>Finger</td><td>classicwowforever.com</td></tr>
+</tbody></table></div>
+<p>After the kill, Jereman the Wild God lands and gives the quest "The Gods of the Summit". The three paths around the Rootspire open.</p>
+</div>
+
+<p class="rs-note">Sources, 10 Dec 2026. Logged kills on Warcraft Logs: <a href="https://forever.warcraftlogs.com/reports/qckp28KxvbjN3FRr?fight=2" target="_blank" rel="noopener">Element, 2:27</a> and <a href="https://forever.warcraftlogs.com/reports/cBjFZaygxPNL7dV1?fight=6" target="_blank" rel="noopener">Welcome Forever, 2:42</a>. Guides: <a href="https://www.warcrafttavern.com/forever/guides/bandalar" target="_blank" rel="noopener">Warcraft Tavern</a>, <a href="https://umbralmarket.com/forever/guides/hyjal-summit/bandalar" target="_blank" rel="noopener">Umbral Market</a>, <a href="https://forg.gg/en/forever/raids/hyjal-summit/bandalar" target="_blank" rel="noopener">forg.gg</a>, <a href="https://classicwowforever.com/boss-guides/bandalar/" target="_blank" rel="noopener">classicwowforever.com</a>, <a href="https://timesaver.gg/guides/wow-forever/hyjal-summit" target="_blank" rel="noopener">timesaver.gg</a>. Strategy version 1.1. We update it after our own kills.</p>
+</div>
+</div>
+<div class="rs-panel" id="valthalak">
 <div class="rs-sub va-sub" role="tablist">
 <button type="button" role="tab" aria-selected="true" data-ph="vs">Strategy</button>
 <button type="button" role="tab" aria-selected="false" data-ph="vd">Fight Analysis</button>
@@ -916,7 +1134,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
   var tabs=document.querySelectorAll('.rs-tab');
   function show(id){
     if(id.indexOf('valthalak-')===0)id='valthalak';
-    if(['valthalak','calling','onyxia','attunement','consumables'].indexOf(id)<0)id='valthalak';
+    if(id.indexOf('hyjal-')===0)id='hyjal';
+    if(['hyjal','valthalak','calling','onyxia','attunement','consumables'].indexOf(id)<0)id='hyjal';
     tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false');});
     document.querySelectorAll('.rs-panel').forEach(function(p){p.classList.toggle('on',p.id===id);});
   }
