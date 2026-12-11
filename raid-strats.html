@@ -312,7 +312,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <li class="hide"><a class="link" href="index.html#apply">Apply</a></li>
       <li><a class="link" href="roster.html">Roster</a></li>
       <li class="dd"><a class="link" href="roster.html#team">Raid Teams</a><ul class="sub"><!--TEAMSNAV--><li><a href="roster.html#team-coffee-geist-team">Coffee Geist Team</a></li><li><a href="roster.html#team-peek-monday-40">Peek Monday 40-Man</a></li><li><a href="roster.html#team-zerxspeed-tuesday-20">ZerxSpeed Tuesday 20-Man</a></li><li><a href="roster.html#team-zerxspeed-wednesday-10">ZerxSpeed Wednesday 10-Man</a></li><li><a href="roster.html#team-mareeza-calling-40">Mareeza The Calling 40-Man</a></li><li><a href="roster.html#team-dalian-wednesday-20">Dalian Wednesday Progression 20-Man</a></li><li><a href="roster.html#team-peek-thursday-20">Peek Thursday Progression 20-Man</a></li><li><a href="roster.html#team-onyxia-week1-40">Week 1 Onyxia Guild Run 40-Man</a></li><li><a href="roster.html#team-onyxia-day1-40">Onyxia Day 1 Guild Run 40-Man</a></li><li><a href="roster.html#team-ony-attune-tuesday-10">Last Chance Onyxia Attunement 10-Man</a></li><li><a href="roster.html#team-hojers-friday-10">Mister Hojer&#x27;s Neighborhood Friday 10-Man</a></li><li><a href="roster.html#team-hojers-saturday-20">Mister Hojer&#x27;s Neighborhood Saturday 20-Man</a></li><li><a href="roster.html#team-sovamere-sunday-10">Sovamere&#x27;s Sloppy Seconds Sunday 10-Man</a></li><!--/TEAMSNAV--></ul></li>
-      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#hyjal">Hyjal Summit</a></li><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#attunement">Onyxia Attunement</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li></ul></li>
+      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#hyjal">Hyjal Summit</a></li><li><a href="raid-strats.html#barrow">Barrow Deeps</a></li><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#attunement">Onyxia Attunement</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li></ul></li>
       <li><a class="link" href="addons.html">Revenant Addons</a></li>
       <li><a class="link rla" href="https://rla.revenantwow.com" target="_blank" rel="noopener">RLA</a></li>
       <li class="dli"><a class="disc" href="https://discord.gg/revenantwow" target="_blank" rel="noopener">Discord</a></li>
@@ -327,6 +327,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
     <p>Layouts, strategy, loot and lore for Revenant raids. Click an image to open it full size.</p>
     <div class="rs-tabs" role="tablist">
       <button class="rs-tab" type="button" role="tab" aria-selected="true" data-tab="hyjal">Hyjal Summit</button>
+      <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="barrow">Barrow Deeps</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="valthalak">Lord Valthalak</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="calling">The Calling</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="onyxia">Onyxia</button>
@@ -738,6 +739,448 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 </div>
 
 <p class="rs-note">Sources, 10 Dec 2026. Logged kill on Warcraft Logs: <a href="https://forever.warcraftlogs.com/reports/GxCpwQB94D8jnatZ?fight=19" target="_blank" rel="noopener">Vexillum, 2:14</a>. Guides: <a href="https://umbralmarket.com/forever/guides/hyjal-summit/old-gloomlurker" target="_blank" rel="noopener">Umbral Market</a>, <a href="https://conquestcapped.com/guides/wow-forever/old-gloomlurker/" target="_blank" rel="noopener">ConquestCapped</a>, <a href="https://forg.gg/en/forever/raids/hyjal-summit/old-gloomlurker" target="_blank" rel="noopener">forg.gg</a>, <a href="https://www.warcrafttavern.com/forever/guides/old-gloomlurker/" target="_blank" rel="noopener">Warcraft Tavern</a>. Strategy version 1.1. We update it after our own kills.</p>
+</div>
+</div>
+<div class="rs-panel" id="barrow">
+<style>
+#barrow .hj-top{margin:0 0 6px;font-family:Cinzel,serif;color:#fff;font-size:1.9rem}
+#barrow .hj-facts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:16px 0 6px}
+#barrow .hj-fact{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+#barrow .hj-fact b{display:block;font-family:Cinzel,serif;font-size:1.45rem;color:var(--ember2);line-height:1.15}
+#barrow .hj-fact span{color:var(--muted);font-size:.85rem}
+#barrow .hj-box{margin:22px 0 8px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:18px 18px 12px}
+#barrow .hj-box h2{margin:0 0 4px}
+#barrow .hj-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start;margin:8px 0}
+#barrow .hj-l b{display:block;font-size:.92rem;color:var(--steel)}
+#barrow .hj-l small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+#barrow .hj-b{position:relative;height:26px;background:rgba(255,255,255,.025);border-radius:5px}
+#barrow .hj-c{font-size:.76rem;color:var(--muted);margin-top:3px;line-height:1.35}
+#barrow .hj-c b{font-weight:600}
+#barrow .hj-k{position:absolute;top:4px;bottom:4px;width:4px;margin-left:-2px;border-radius:2px}
+#barrow .hj-w{position:absolute;top:4px;bottom:4px;border-radius:3px}
+#barrow .k-ws{background:#e8593a}#barrow .k-fn{background:#8fd18f}#barrow .k-er{background:#c9a15a}#barrow .k-hw{background:#5cc8ff}#barrow .k-hx{background:#fff}#barrow .k-th{background:rgba(143,209,143,.28);left:0;width:100%}
+#barrow .hj-ax .hj-b{height:16px;background:none}
+#barrow .hj-ax span{position:absolute;transform:translateX(-50%);font-size:.75rem;color:var(--muted)}
+#barrow .hj-ax span:first-child{transform:none}#barrow .hj-ax span:last-child{transform:translateX(-100%)}
+#barrow .hj-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:14px}
+#barrow .hj-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+#barrow .hj-card h3{margin:0 0 4px}
+#barrow .hj-when{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+#barrow .hj-card dl{margin:0}#barrow .hj-card dt{font-weight:700;color:var(--ember2);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+#barrow .hj-card dd{margin:2px 0 0;line-height:1.5}
+#barrow .hj-role{border-top:3px solid var(--ember2)}
+#barrow .hj-scroll{overflow-x:auto}
+#barrow .hj-table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:.92rem}
+#barrow .hj-table th,#barrow .hj-table td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+#barrow .hj-table th{background:rgba(201,52,31,.25);color:#fff;font-family:Cinzel,serif;font-weight:600}
+#barrow .hj-map{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px}
+#barrow .hj-map svg{width:100%;height:auto;display:block;max-width:860px;margin:0 auto}
+#barrow .hj-sec{margin-top:34px}#barrow .hj-sec h2{margin-top:0}
+@media(max-width:700px){#barrow .hj-row{grid-template-columns:1fr;gap:4px}#barrow .hj-ax .hj-l{display:none}}
+#barrow .k-rs{background:#5cc8ff}#barrow .k-su{background:#b46cff}#barrow .k-st{background:#fff}#barrow .k-fs{background:rgba(92,200,255,.35)}#barrow .k-sm{background:#e8593a}
+#barrow .bd-way{margin:14px 0 22px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:6px 20px 14px}#barrow .bd-way h2{margin-top:14px}
+</style>
+<div class="rs-sub" role="tablist">
+<button type="button" role="tab" aria-selected="true" data-ph="bd1">1 &middot; Chillhowl</button>
+<button type="button" role="tab" aria-selected="false" data-ph="bd2">2 &middot; Elder Tangleclaw</button></div>
+<p class="rs-note">Barrow Deeps: 10 players, 8 bosses. We add a boss tab after each strategy is ready.</p>
+<div class="bd-way">
+<h2>Barrow Deeps: Our Route</h2>
+<ul>
+<li><strong>10 players, 8 bosses, no attunement.</strong> 5 bosses are open and you can kill them in any order: Chillhowl, Elder Tangleclaw, Khalith the Dreadspinner, Amethrax and the Well of Sorrow. The last 3 bosses are behind a locked door.</li>
+<li><strong>We go in from Winterspring.</strong> The door is in a ruin south of Lake Kel'Theril, at about 50, 47. Fly to Everlook and ride south-west. Chillhowl is the first boss on this side. Elder Tangleclaw is our second boss.</li>
+<li><strong>The cave before the door is dangerous.</strong> The elite yetis and elementals there hit harder than the enemies in the raid. Go in as a group.</li>
+<li><strong>First run: 2 tanks, 3 healers, 5 damage dealers.</strong> Chillhowl needs 2 tanks. Elder Tangleclaw needs 1.</li>
+<li><strong>Bring your repairs and potions with you.</strong> There is no repair vendor near the doors. World buffs go away when you go in.</li>
+<li><strong>Each of the 5 open bosses drops a shard.</strong> The 5 shards and reputation with The Watchers make the Brooch of the Wardens. It opens the door to the last 3 bosses. Enemies in the raid give Watchers reputation until Friendly.</li>
+</ul>
+</div>
+<div class="ph" data-ph="bd1">
+<h2 class="hj-top">Chillhowl</h2>
+<p>A giant frost yeti in the Shimmering Cavern. He is the first boss from the Winterspring entrance. The fight has one phase. The same six abilities repeat until he is dead. The fight becomes harder with time: the tank debuff does not go away and the snow patches fill the floor.</p>
+<div class="hj-facts">
+<div class="hj-fact"><b>780,000</b><span>Boss health (about)</span></div>
+<div class="hj-fact"><b>3:30 to 5:00</b><span>Usual kill time</span></div>
+<div class="hj-fact"><b>2 tanks</b><span>They swap for Bitter Cold</span></div>
+<div class="hj-fact"><b>2 or 3 healers</b><span>3 for a first kill</span></div>
+<div class="hj-fact"><b>Frost</b><span>All boss damage</span></div>
+</div>
+<h2>The Short Version</h2>
+<ul>
+<li><strong>Stay 8 yd from all other players.</strong> Stalagmite Upheaval and Snowlder Toss hit all players in 5 yd of the target. Stalagmite Upheaval starts more than half of all wipes.</li>
+<li><strong>Frigid Squall: run away from him.</strong> He pulls you in for 10 s. Then Furious Smash hits all players in 20 yd. Be more than 20 yd away when the Squall ends. Tanks run too.</li>
+<li><strong>Tanks swap at 8 stacks of Bitter Cold.</strong> Each Rime Slam adds a stack. Each stack adds 2% to the next Rime Slam. The stacks stay until you die.</li>
+<li><strong>Do not stand in Snowdrift.</strong> Each Furious Smash leaves snow patches. A patch does 1,250 Frost damage each 2 s.</li>
+<li><strong>Tank him at the wall.</strong> After each Smash the tank moves him along the wall to clean floor. The middle of the room stays clean for the ranged.</li>
+<li><strong>Kill him fast.</strong> A 4 minute kill needs about 3,250 raid damage per second.</li>
+</ul>
+
+<div class="hj-box">
+<h2>Boss Ability Timeline</h2>
+<p class="rs-note">The first 4 minutes. The intervals are from the Umbral Market study of logged kills. The first Frigid Squall comes between 0:30 and 0:46. If it is late, all later Squalls are late by the same time.</p>
+<div class="hj-row"><div class="hj-l"><b>Rime Slam</b><small>1 s cast on the tank. Each 10 s.</small></div><div><div class="hj-b"><i class="hj-k k-rs" style="left:3.75%"></i><i class="hj-k k-rs" style="left:7.92%"></i><i class="hj-k k-rs" style="left:12.08%"></i><i class="hj-k k-rs" style="left:16.25%"></i><i class="hj-k k-rs" style="left:20.42%"></i><i class="hj-k k-rs" style="left:24.58%"></i><i class="hj-k k-rs" style="left:28.75%"></i><i class="hj-k k-rs" style="left:32.92%"></i><i class="hj-k k-rs" style="left:37.08%"></i><i class="hj-k k-rs" style="left:41.25%"></i><i class="hj-k k-rs" style="left:45.42%"></i><i class="hj-k k-rs" style="left:49.58%"></i><i class="hj-k k-rs" style="left:53.75%"></i><i class="hj-k k-rs" style="left:57.92%"></i><i class="hj-k k-rs" style="left:62.08%"></i><i class="hj-k k-rs" style="left:66.25%"></i><i class="hj-k k-rs" style="left:70.42%"></i><i class="hj-k k-rs" style="left:74.58%"></i><i class="hj-k k-rs" style="left:78.75%"></i><i class="hj-k k-rs" style="left:82.92%"></i><i class="hj-k k-rs" style="left:87.08%"></i><i class="hj-k k-rs" style="left:91.25%"></i><i class="hj-k k-rs" style="left:95.42%"></i><i class="hj-k k-rs" style="left:99.58%"></i></div><div class="hj-c">Counter: 2 tanks swap at 8 stacks of Bitter Cold. Healers put a large heal on the tank after each Slam. <b style="color:#F48CBA">Paladin</b> Frost Resistance Aura or <b style="color:#0070DD">Shaman</b> Frost Resistance Totem.</div></div></div>
+<div class="hj-row"><div class="hj-l"><b>Stalagmite Upheaval</b><small>2 spikes at random players. Each 10 s.</small></div><div><div class="hj-b"><i class="hj-k k-su" style="left:5%"></i><i class="hj-k k-su" style="left:9.17%"></i><i class="hj-k k-su" style="left:13.33%"></i><i class="hj-k k-su" style="left:17.5%"></i><i class="hj-k k-su" style="left:21.67%"></i><i class="hj-k k-su" style="left:25.83%"></i><i class="hj-k k-su" style="left:30%"></i><i class="hj-k k-su" style="left:34.17%"></i><i class="hj-k k-su" style="left:38.33%"></i><i class="hj-k k-su" style="left:42.5%"></i><i class="hj-k k-su" style="left:46.67%"></i><i class="hj-k k-su" style="left:50.83%"></i><i class="hj-k k-su" style="left:55%"></i><i class="hj-k k-su" style="left:59.17%"></i><i class="hj-k k-su" style="left:63.33%"></i><i class="hj-k k-su" style="left:67.5%"></i><i class="hj-k k-su" style="left:71.67%"></i><i class="hj-k k-su" style="left:75.83%"></i><i class="hj-k k-su" style="left:80%"></i><i class="hj-k k-su" style="left:84.17%"></i><i class="hj-k k-su" style="left:88.33%"></i><i class="hj-k k-su" style="left:92.5%"></i><i class="hj-k k-su" style="left:96.67%"></i></div><div class="hj-c">Counter: 8 yd between all players. Keep all players above 3,000 health. <b style="color:#FFFFFF">Priest</b> Power Word: Shield on a player with low health.</div></div></div>
+<div class="hj-row"><div class="hj-l"><b>Snowlder Toss</b><small>1.5 s cast. Each 24 s.</small></div><div><div class="hj-b"><i class="hj-k k-st" style="left:6.67%"></i><i class="hj-k k-st" style="left:16.67%"></i><i class="hj-k k-st" style="left:26.67%"></i><i class="hj-k k-st" style="left:36.67%"></i><i class="hj-k k-st" style="left:46.67%"></i><i class="hj-k k-st" style="left:56.67%"></i><i class="hj-k k-st" style="left:66.67%"></i><i class="hj-k k-st" style="left:76.67%"></i><i class="hj-k k-st" style="left:86.67%"></i><i class="hj-k k-st" style="left:96.67%"></i></div><div class="hj-c">Counter: he turns to the target. A shadow shows the spot. The target and all players near it move out of the shadow.</div></div></div>
+<div class="hj-row"><div class="hj-l"><b>Frigid Squall and Furious Smash</b><small>Light bar: 10 s pull with Blizzard. Red mark: Smash.</small></div><div><div class="hj-b"><i class="hj-w k-fs" style="left:12.5%;width:4.17%"></i><i class="hj-k k-sm" style="left:17.08%"></i><i class="hj-w k-fs" style="left:33.75%;width:4.17%"></i><i class="hj-k k-sm" style="left:38.33%"></i><i class="hj-w k-fs" style="left:55%;width:4.17%"></i><i class="hj-k k-sm" style="left:59.58%"></i><i class="hj-w k-fs" style="left:76.25%;width:4.17%"></i><i class="hj-k k-sm" style="left:80.83%"></i><i class="hj-w k-fs" style="left:97.5%;width:2.5%"></i></div><div class="hj-c">Counter: all players run away for the full 10 s. Be more than 20 yd away at the end. Then the tank moves him off the snow. <b style="color:#3FC7EB">Mage</b> Frost Ward. <b style="color:#FF7C0A">Druid</b> Tranquility or <b style="color:#FFFFFF">Priest</b> Prayer of Healing after the Smash.</div></div></div>
+<div class="hj-row hj-ax"><div class="hj-l"></div><div class="hj-b"><span style="left:0">0:00</span><span style="left:12.5%">0:30</span><span style="left:25%">1:00</span><span style="left:37.5%">1:30</span><span style="left:50%">2:00</span><span style="left:62.5%">2:30</span><span style="left:75%">3:00</span><span style="left:87.5%">3:30</span><span style="left:100%">4:00</span></div></div>
+</div>
+
+<div class="hj-sec">
+<h2>Positions</h2>
+<div class="hj-map">
+<svg viewBox="0 0 860 560" role="img" aria-label="Chillhowl position diagram: boss at the cavern wall, tanks in front of him, melee behind him, ranged and healers spread 8 yards apart outside the 20 yard Furious Smash circle. The boss moves along the wall after each Smash">
+<defs><marker id="bda1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd24a"/></marker><marker id="bda2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5cc8ff"/></marker></defs>
+<rect x="10" y="40" width="840" height="470" rx="60" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+<path d="M70 40 L790 40" stroke="#9aa3ad" stroke-width="6"/>
+<text x="430" y="26" text-anchor="middle" fill="#9aa3ad" font-size="14">CAVERN WALL. Tank him here.</text>
+<ellipse cx="92" cy="150" rx="62" ry="48" fill="rgba(92,200,255,.22)" stroke="#5cc8ff" stroke-dasharray="5 4"/>
+<text x="92" y="146" text-anchor="middle" fill="#5cc8ff" font-size="13" font-weight="700">Snowdrift</text><text x="92" y="163" text-anchor="middle" fill="#5cc8ff" font-size="12">old spot</text>
+<circle cx="300" cy="170" r="100" fill="rgba(232,89,58,.10)" stroke="#e8593a" stroke-dasharray="6 5"/>
+<text x="300" y="290" text-anchor="middle" fill="#e8593a" font-size="14" font-weight="700">Furious Smash, 20 yd</text>
+<path d="M300 150 L322 194 L278 194 Z" fill="#c9341f" stroke="#fff" stroke-width="2"/><text x="300" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">B</text>
+<circle cx="300" cy="118" r="15" fill="#C69B6D" stroke="#000"/><text x="300" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#000">MT</text>
+<circle cx="352" cy="130" r="15" fill="#FF7C0A" stroke="#000"/><text x="352" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#000">OT</text>
+<g fill="#FFF468" stroke="#000"><circle cx="262" cy="226" r="11"/><circle cx="300" cy="238" r="11"/><circle cx="338" cy="226" r="11"/></g>
+<text x="216" y="246" fill="#FFF468" font-size="13" font-weight="700" text-anchor="end">Melee, behind him</text>
+<g fill="#3FC7EB" stroke="#000"><circle cx="150" cy="330" r="11"/><circle cx="300" cy="362" r="11"/><circle cx="450" cy="330" r="11"/></g>
+<g fill="#8fd18f" stroke="#000"><circle cx="222" cy="352" r="11"/><circle cx="378" cy="352" r="11"/></g>
+<text x="300" y="400" text-anchor="middle" fill="#3FC7EB" font-size="14" font-weight="700">Ranged (blue) and healers (green)</text>
+<text x="300" y="418" text-anchor="middle" fill="#9aa3ad" font-size="13">8 yd between players. 25 to 30 yd from him.</text>
+<g fill="none" stroke="rgba(255,255,255,.35)" stroke-dasharray="6 6" stroke-width="2"><circle cx="540" cy="170" r="26"/><circle cx="745" cy="170" r="26"/></g>
+<g fill="#ffd24a" font-size="13" font-weight="700" text-anchor="middle"><text x="540" y="175">Spot 2</text><text x="745" y="175">Spot 3</text></g>
+<g stroke="#ffd24a" stroke-width="3" fill="none" marker-end="url(#bda1)"><path d="M410 170 L506 170"/><path d="M572 170 L711 170"/></g>
+<text x="640" y="120" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">After each Smash the tank</text><text x="640" y="137" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">moves him along the wall</text>
+<g stroke="#5cc8ff" stroke-width="2.5" fill="none" marker-end="url(#bda2)" stroke-dasharray="7 6"><path d="M250 250 L170 300"/><path d="M350 250 L430 300"/></g>
+<text x="560" y="300" fill="#5cc8ff" font-size="13" font-weight="700">Frigid Squall: all run out.</text><text x="560" y="317" fill="#5cc8ff" font-size="13">More than 20 yd when it ends.</text>
+<text x="430" y="492" text-anchor="middle" fill="#9aa3ad" font-size="13">The ranged group moves with the boss. Agree on the direction before the pull.</text>
+</svg>
+</div>
+<p class="rs-note">Example layout. It is not to scale. The Snowdrift patches stay for a long time. Clean floor is the limit of the fight.</p>
+</div>
+
+<div class="hj-sec">
+<h2>Tank Swap Plan</h2>
+<p class="rs-note">Our plan. Go by the stack count, not the clock. The times assume one Rime Slam each 10 s from 0:09. The guides give 8 to 10 stacks for the first swap. Logged groups swapped between 6 and 14 stacks.</p>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>About</th><th>Tank on the boss</th><th>Stacks at the end of the turn</th><th>Rime Slam at the end of the turn</th></tr></thead><tbody>
+<tr><td>0:00 to 1:20</td><td>Tank A</td><td>A has 8</td><td>About 2,500</td></tr>
+<tr><td>1:20 to 2:40</td><td>Tank B</td><td>B has 8</td><td>About 2,500</td></tr>
+<tr><td>2:40 to 3:20</td><td>Tank A</td><td>A has 12</td><td>About 2,670. Use a cooldown.</td></tr>
+<tr><td>3:20 to 4:00</td><td>Tank B</td><td>B has 12</td><td>About 2,670. Use a cooldown.</td></tr>
+<tr><td>After 4:00</td><td>Swap each 2 stacks</td><td>13 and more</td><td>2,700 and more. Shield Wall, Last Stand, Greater Frost Protection Potion.</td></tr>
+</tbody></table></div>
+<p class="rs-note">Rime Slam is 2,187 Frost damage before resistance. Armor does not decrease Frost damage. Frost resistance and Stamina do.</p>
+</div>
+
+<div class="hj-sec">
+<h2>What Each Role Does</h2>
+<div class="hj-grid">
+<div class="hj-card hj-role"><h3>Tanks</h3><div class="hj-when">2 tanks · swap at 8 stacks</div>
+<ul>
+<li><strong>Tank A</strong> pulls him to the wall and turns him away from the raid.</li>
+<li><strong>Count your Bitter Cold stacks.</strong> Call "swap" at 8. <strong>Tank B</strong> taunts immediately.</li>
+<li>The tank that does not have the boss stands 8 yd from other players and does damage. Stay second on threat.</li>
+<li><strong>Frigid Squall:</strong> both tanks run away for the full 10 s. Be more than 20 yd away for Furious Smash.</li>
+<li><strong>After the Smash:</strong> the active tank takes him to the next clean spot along the wall. Do not fight on the snow.</li>
+<li>Use a small cooldown at the end of each turn. Keep Shield Wall and Last Stand for turns above 10 stacks.</li>
+<li><span style="color:#F48CBA">Protection Paladin</span>: Frost Resistance Aura for the group.</li>
+</ul></div>
+<div class="hj-card hj-role"><h3>Melee</h3><div class="hj-when">Behind the boss</div>
+<ul>
+<li>Stand behind him. You can be near other melee, but not on top of them.</li>
+<li><strong>Snowlder Toss:</strong> if a shadow appears on you or near you, move out of it. Melee get hit too.</li>
+<li><strong>Stalagmite Upheaval:</strong> a spike moves through the ground in a line from the boss to its target. If it comes to you, step away from the other melee.</li>
+<li><strong>Frigid Squall:</strong> stop your attacks and run away from him immediately. You start nearest to him, so you have the longest run.</li>
+<li>Come back after the Smash. Follow the tank to the new spot.</li>
+<li>Use damage cooldowns from the pull. A short fight has fewer Squalls.</li>
+</ul></div>
+<div class="hj-card hj-role"><h3>Ranged</h3><div class="hj-when">Spread · 8 yd between players</div>
+<ul>
+<li><strong>Keep 8 yd from all other players at all times.</strong> This is the most important job in the fight.</li>
+<li>Stand 25 to 30 yd from him. You are then almost out of the Smash circle before the Squall starts.</li>
+<li><strong>Frigid Squall:</strong> run away from him. Do not stop to cast. A player that the pull holds in 20 yd takes Blizzard and the Smash.</li>
+<li><strong>Snowlder Toss:</strong> watch for the shadow. Move out. Call your name in voice if you are the target.</li>
+<li>When the boss moves along the wall, move with him and keep your space.</li>
+<li><span style="color:#3FC7EB">Mages</span>: Frost Ward before each Squall.</li>
+</ul></div>
+<div class="hj-card hj-role"><h3>Healers</h3><div class="hj-when">3 healers for a first kill</div>
+<ul>
+<li><strong>1 healer on the tanks.</strong> Rime Slam hits each 10 s. Put your largest heal on the tank immediately after each Slam. The tank with the most stacks is in the most danger.</li>
+<li><strong>2 healers on the raid.</strong> Keep all players above 3,000 health. One hit does 1,500 to 3,000.</li>
+<li><strong>Stalagmite Upheaval</strong> hits 2 players each 10 s for 1,562. If players stack, it hits many.</li>
+<li><strong>Frigid Squall:</strong> run first. Blizzard does 781 each 2 s to players near him. Use group heals after the Smash and fill the raid before the next spikes.</li>
+<li>Stay in range of the tanks but more than 20 yd from the boss when the Squall ends.</li>
+<li>Stay 8 yd from other players. You are a spike target too.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="hj-sec">
+<h2>Boss Abilities and Counters</h2>
+<p class="rs-note">Damage numbers are launch values from the guides, before resistance. The server can change them.</p>
+<div class="hj-grid">
+<div class="hj-card"><h3>Rime Slam and Bitter Cold</h3><div class="hj-when">1 s cast · on the active tank · 0:09, then each 10 s</div>
+<dl><dt>Does</dt><dd>2,187 Frost damage and 1 stack of Bitter Cold. Each stack adds 2% to the next Rime Slam. The stacks stay through a tank swap. They go away only when the tank dies.</dd>
+<dt>Counter</dt><dd>2 tanks swap at 8 stacks. Large heal after each Slam. Frost resistance. Cooldowns above 10 stacks.</dd></dl></div>
+<div class="hj-card"><h3>Stalagmite Upheaval</h3><div class="hj-when">0:12, then each 10 s · 2 random players</div>
+<dl><dt>Does</dt><dd>Ice spikes move through the ground to random players. Each does 1,562 Frost damage to the target and to all players in 5 yd. It starts 54% of wipes in the Umbral Market sample.</dd>
+<dt>Counter</dt><dd>8 yd between players. All players above 3,000 health.</dd></dl></div>
+<div class="hj-card"><h3>Snowlder Toss</h3><div class="hj-when">1.5 s cast · 0:16, then each 24 s</div>
+<dl><dt>Does</dt><dd>He turns to a player and throws a snowball at the spot of that player. 2,968 Frost damage and a knockback to all players in 5 yd.</dd>
+<dt>Counter</dt><dd>A shadow shows the spot. Move out of it after the cast starts. Players near the target move too.</dd></dl></div>
+<div class="hj-card"><h3>Frigid Squall and Blizzard</h3><div class="hj-when">10 s channel · first at 0:30 to 0:46 · then about each 51 s</div>
+<dl><dt>Does</dt><dd>He pulls all players in about 35 yd to him for 10 s. Blizzard does 781 Frost damage each 2 s to players near him.</dd>
+<dt>Counter</dt><dd>All players run away for the full channel. This includes the tanks. Do not cast.</dd></dl></div>
+<div class="hj-card"><h3>Furious Smash</h3><div class="hj-when">1 s cast · about 11 s after each Squall starts</div>
+<dl><dt>Does</dt><dd>He jumps and lands. 2,499 Frost damage to all players in 20 yd.</dd>
+<dt>Counter</dt><dd>Be more than 20 yd from him when the Squall ends. Group heals after it.</dd></dl></div>
+<div class="hj-card"><h3>Snowdrift</h3><div class="hj-when">After each Furious Smash · stays for a long time</div>
+<dl><dt>Does</dt><dd>Snow patches stay on the floor. A player on a patch takes 1,250 Frost damage each 2 s.</dd>
+<dt>Counter</dt><dd>Step out immediately. The tank moves him to clean floor along the wall. Do not let the patches fill the middle of the room.</dd></dl></div>
+</div>
+</div>
+
+<div class="hj-sec">
+<h2>Raid Lead Calls</h2>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>Time</th><th>Boss does</th><th>Call</th></tr></thead><tbody>
+<tr><td>Before pull</td><td>&nbsp;</td><td>"Clear all the ice elementals in the cavern. Boss goes to the wall. We move him to the right after each jump."</td></tr>
+<tr><td>0:00</td><td>Pull</td><td>"Spread. 8 yards. Melee behind."</td></tr>
+<tr><td>0:09</td><td>Rime Slam (then each 10 s)</td><td>&nbsp;</td></tr>
+<tr><td>0:12</td><td>Stalagmite Upheaval (then each 10 s)</td><td>"Keep your space."</td></tr>
+<tr><td>0:16</td><td>Snowlder Toss (then each 24 s)</td><td>"Snowball. Move out of the shadow."</td></tr>
+<tr><td>0:30 to 0:46</td><td>Frigid Squall, 10 s</td><td>"Squall. Run out. All of you."</td></tr>
+<tr><td>11 s later</td><td>Furious Smash</td><td>"Smash done. Tank, next spot. Back in. Spread."</td></tr>
+<tr><td>About 1:20</td><td>Tank A has 8 stacks</td><td>"Swap."</td></tr>
+<tr><td>Each 51 s</td><td>Squall and Smash</td><td>Same calls.</td></tr>
+<tr><td>About 2:40 and on</td><td>Tanks at 8 stacks and more</td><td>"Swap." Then each 4 stacks. "Cooldowns" above 10.</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="hj-sec">
+<h2>Consumables for Chillhowl</h2>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>Who</th><th>Item</th><th>Why</th></tr></thead><tbody>
+<tr><td>Tanks</td><td>Flask of the Titans, Greater Frost Protection Potion</td><td>Rime Slam is Frost. The potion absorbs 1,950 to 3,250. Drink it above 10 stacks.</td></tr>
+<tr><td>All</td><td>Greater Frost Protection Potion</td><td>Drink it when the first Squall starts. It absorbs Blizzard and part of a Smash or a spike.</td></tr>
+<tr><td>All</td><td>Healthstone, Major Healing Potion, Stamina food, Elixir of Greater Fortitude</td><td>One hit does 1,500 to 3,000. More health keeps you alive through two hits.</td></tr>
+<tr><td>Healers</td><td>Major Mana Potion, Dark Rune or Demonic Rune</td><td>The raid damage does not stop.</td></tr>
+<tr><td>Group buffs</td><td><span style="color:#F48CBA">Paladin</span> Frost Resistance Aura or <span style="color:#0070DD">Shaman</span> Frost Resistance Totem</td><td>All boss damage is Frost. Use one of the two. In Classic rules they do not stack.</td></tr>
+</tbody></table></div>
+<p class="rs-note">See the <a href="#consumables">Consumables</a> tab for the list by class.</p>
+</div>
+
+<div class="hj-sec">
+<h2>Loot</h2>
+<p class="rs-note">Listed by Method and ConquestCapped. We have not confirmed the list. Most items are item level 65. No tier tokens.</p>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>Item</th><th>Slot</th></tr></thead><tbody>
+<tr><td>Corrupted Chillhowl Shard</td><td>Quest item. 1 of 5 shards for the Brooch of the Wardens</td></tr>
+<tr><td>Deepscar Knucklebreaker</td><td>One-Hand Mace</td></tr>
+<tr><td>Crystalstring Hornbow</td><td>Bow</td></tr>
+<tr><td>Eskhandar's Pelt</td><td>Back</td></tr>
+<tr><td>Crown of the Hollow Queen</td><td>Head, Cloth</td></tr>
+<tr><td>Auroral Epaulets</td><td>Shoulder, Leather</td></tr>
+<tr><td>Winterhide Cinch</td><td>Waist, Leather</td></tr>
+<tr><td>Legguards of Bitter Cold</td><td>Legs, Mail</td></tr>
+<tr><td>Snowrunners</td><td>Feet, Mail</td></tr>
+<tr><td>Deepwell Armguards</td><td>Wrist, Plate</td></tr>
+<tr><td>Chillhowl's Dominion (rare, item level 75)</td><td>Hands, Plate</td></tr>
+</tbody></table></div>
+</div>
+
+<p class="rs-note">Sources, 11 Dec 2026. Guides: <a href="https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl" target="_blank" rel="noopener">Method</a>, <a href="https://umbralmarket.com/forever/guides/barrow-deeps/chillhowl" target="_blank" rel="noopener">Umbral Market</a>, <a href="https://conquestcapped.com/guides/wow-forever/chillhowl/" target="_blank" rel="noopener">ConquestCapped</a>, <a href="https://bytetavern.com/wow-forever-barrow-deeps-raid-guide/" target="_blank" rel="noopener">Byte Tavern</a>. First kill log: <a href="https://forever.warcraftlogs.com/reports/xDzj7yd9c2BNCbFG?fight=7" target="_blank" rel="noopener">Rhapsody</a>. We did not read the logs ourselves for this boss. Strategy version 1.1. We update it after our own kills.</p>
+</div>
+<div class="ph" data-ph="bd2" hidden>
+<h2 class="hj-top">Elder Tangleclaw</h2>
+<p>An old furbolg shaman in the Blackmaw furbolg halls. He stands in front of a doorway with torches. He puts down 2 of his 4 totems at a time. The totems do most of the damage. At about 30% health all 4 totems are up at the same time. That is where raids wipe.</p>
+<div class="hj-facts">
+<div class="hj-fact"><b>715,000</b><span>Boss health (about)</span></div>
+<div class="hj-fact"><b>4:00 to 5:00</b><span>Usual kill time</span></div>
+<div class="hj-fact"><b>1 tank</b><span>Second tank holds Rumblers or does damage</span></div>
+<div class="hj-fact"><b>3 healers</b><span>For a first kill</span></div>
+<div class="hj-fact"><b>Fire, Wind, Water, Earth</b><span>Totem kill order</span></div>
+</div>
+<h2>The Short Version</h2>
+<ul>
+<li><strong>Kill each totem the moment it appears.</strong> The order is always <span style="color:#e8593a">Fire</span>, <span style="color:#d8d8d8">Wind</span>, <span style="color:#5cc8ff">Water</span>, <span style="color:#c9a15a">Earth</span>.</li>
+<li><strong>Single target damage only on totems.</strong> Area damage does not hurt them.</li>
+<li><strong>Never let a Fire Totem live.</strong> Flame Nova hits all the raid. Each pulse is 20% stronger than the last.</li>
+<li><strong>Break each Crushing Waters bubble.</strong> The player in it cannot act and takes 625 Nature damage each 1.5 s. The bubble stays after the Water Totem dies. A healer in a bubble comes first.</li>
+<li><strong>Ranged stand 5 yd apart.</strong> Chain Lightning jumps to players that are near each other. It hits up to 5 players.</li>
+<li><strong>Keep all cooldowns for 30%.</strong> Totemic Resurgence puts up all 4 totems and heals the totems that are alive.</li>
+</ul>
+
+<div class="hj-box">
+<h2>The Four Totems</h2>
+<p class="rs-note">He summons 2 totems at a time. The pair is random. The guides do not give the time between pairs or the health of a totem.</p>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>Kill order</th><th>Totem</th><th>What it does</th><th>Counter</th></tr></thead><tbody>
+<tr><td><b>1</b></td><td><b style="color:#e8593a">Fire Totem</b><br>Flame Nova</td><td>503 to 528 Fire damage to all players each pulse. Each pulse is 20% stronger than the last. A red ring shows it.</td><td>All damage dealers on it immediately. Call it if it is slow to die. Group heals.</td></tr>
+<tr><td><b>2</b></td><td><b style="color:#d8d8d8">Wind Totem</b><br>Furious Assault</td><td>Each melee hit that he lands gives him 10% more attack speed. It stacks. The stacks go away when the totem dies.</td><td>Tank uses a cooldown while it is up. Tank healer casts without a stop.</td></tr>
+<tr><td><b>3</b></td><td><b style="color:#5cc8ff">Water Totem</b><br>Crushing Waters</td><td>Puts 1 random player in a water bubble. That player cannot act. 625 Nature damage each 1.5 s. It can be a healer or the tank.</td><td>Kill the totem, then break the bubble (about 5,500 health). If a healer or the tank is in the bubble, break the bubble first.</td></tr>
+<tr><td><b>4</b></td><td><b style="color:#c9a15a">Earth Totem</b><br>Call of the Earth</td><td>Summons 4 Rumblers, then more while it lives. They are weak. They go away when the totem dies.</td><td>Second tank holds them. Do not kill them. Kill the totem.</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="hj-sec">
+<h2>What To Do for Each Pair</h2>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>Pair</th><th>Plan</th></tr></thead><tbody>
+<tr><td><b style="color:#e8593a">Fire</b> and <b style="color:#5cc8ff">Water</b><br>The worst pair</td><td>If a healer or the tank is in the bubble: ranged break the bubble and melee kill the Fire Totem. If a damage dealer is in the bubble: all kill the Fire Totem first. Then the Water Totem, then the bubble.</td></tr>
+<tr><td><b style="color:#e8593a">Fire</b> and <b style="color:#d8d8d8">Wind</b></td><td>Fire Totem, then Wind Totem. Tank uses a cooldown until the Wind Totem is dead.</td></tr>
+<tr><td><b style="color:#e8593a">Fire</b> and <b style="color:#c9a15a">Earth</b></td><td>Fire Totem, then Earth Totem. Second tank holds the Rumblers.</td></tr>
+<tr><td><b style="color:#d8d8d8">Wind</b> and <b style="color:#5cc8ff">Water</b></td><td>Wind Totem, then Water Totem, then the bubble. A healer or the tank in the bubble comes before the Wind Totem.</td></tr>
+<tr><td><b style="color:#d8d8d8">Wind</b> and <b style="color:#c9a15a">Earth</b></td><td>Wind Totem, then Earth Totem. Two sources of melee damage: tank cooldown.</td></tr>
+<tr><td><b style="color:#5cc8ff">Water</b> and <b style="color:#c9a15a">Earth</b></td><td>Water Totem, then the bubble, then the Earth Totem. Do not let the Rumblers pull you off the bubble.</td></tr>
+<tr><td><b>All 4</b> at about 30%<br>Totemic Resurgence</td><td>All cooldowns now. Fire, Wind, Water and its bubble, Earth. After these 4 are dead he goes back to pairs. If he is almost dead, kill him, but kill each Fire Totem first.</td></tr>
+</tbody></table></div>
+<p class="rs-note">Between pairs all damage dealers go back to the boss.</p>
+</div>
+
+<div class="hj-sec">
+<h2>Positions</h2>
+<div class="hj-map">
+<svg viewBox="0 0 860 540" role="img" aria-label="Elder Tangleclaw position diagram: boss in front of the doorway, tank in front of him, melee behind him, ranged and healers 5 yards apart in an arc, the second tank holds the Rumblers at the side, totems appear in pairs">
+<defs><marker id="bdb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8593a"/></marker></defs>
+<rect x="10" y="40" width="840" height="450" rx="24" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+<rect x="370" y="28" width="120" height="24" fill="#3a2a1a" stroke="#ffd24a" stroke-width="2"/>
+<text x="430" y="20" text-anchor="middle" fill="#ffd24a" font-size="14">DOORWAY WITH TORCHES</text>
+<circle cx="430" cy="100" r="15" fill="#C69B6D" stroke="#000"/><text x="430" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#000">MT</text>
+<path d="M430 132 L452 176 L408 176 Z" fill="#c9341f" stroke="#fff" stroke-width="2"/><text x="430" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">B</text>
+<g fill="#FFF468" stroke="#000"><circle cx="394" cy="206" r="11"/><circle cx="430" cy="216" r="11"/><circle cx="466" cy="206" r="11"/></g>
+<text x="488" y="222" fill="#FFF468" font-size="13" font-weight="700">Melee, behind him</text>
+<g fill="#3FC7EB" stroke="#000"><circle cx="230" cy="340" r="11"/><circle cx="430" cy="392" r="11"/><circle cx="630" cy="340" r="11"/></g>
+<g fill="#8fd18f" stroke="#000"><circle cx="326" cy="376" r="11"/><circle cx="534" cy="376" r="11"/><circle cx="430" cy="300" r="11"/></g>
+<circle cx="630" cy="340" r="20" fill="rgba(92,200,255,.18)" stroke="#5cc8ff" stroke-width="2"/>
+<text x="664" y="336" fill="#5cc8ff" font-size="13" font-weight="700">Bubble:</text><text x="664" y="353" fill="#5cc8ff" font-size="13">break it</text>
+<text x="430" y="428" text-anchor="middle" fill="#3FC7EB" font-size="14" font-weight="700">Ranged (blue) and healers (green)</text>
+<text x="430" y="446" text-anchor="middle" fill="#9aa3ad" font-size="13">5 yd or more between players, for Chain Lightning</text>
+<g stroke="#fff" stroke-width="2"><rect x="206" y="150" width="26" height="34" rx="4" fill="#e8593a"/><rect x="250" y="150" width="26" height="34" rx="4" fill="#5cc8ff"/></g>
+<text x="240" y="138" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2 totems</text>
+<path d="M380 204 L288 176" stroke="#e8593a" stroke-width="3" fill="none" marker-end="url(#bdb1)"/>
+<path d="M240 326 L226 196" stroke="#e8593a" stroke-width="3" fill="none" marker-end="url(#bdb1)" stroke-dasharray="7 6"/>
+<text x="160" y="262" fill="#e8593a" font-size="13" font-weight="700" text-anchor="middle">All damage to</text><text x="160" y="279" fill="#e8593a" font-size="13" font-weight="700" text-anchor="middle">the totems</text>
+<circle cx="700" cy="170" r="15" fill="#F48CBA" stroke="#000"/><text x="700" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#000">OT</text>
+<g fill="#c9a15a" stroke="#000"><circle cx="672" cy="196" r="7"/><circle cx="700" cy="204" r="7"/><circle cx="728" cy="196" r="7"/><circle cx="736" cy="168" r="7"/></g>
+<text x="700" y="132" text-anchor="middle" fill="#c9a15a" font-size="13" font-weight="700">Rumblers on the second tank</text>
+<text x="700" y="236" text-anchor="middle" fill="#9aa3ad" font-size="12">Away from the healers</text>
+<text x="430" y="476" text-anchor="middle" fill="#9aa3ad" font-size="13">The spot of the totems in this diagram is an example. Find them when they appear and call them.</text>
+</svg>
+</div>
+<p class="rs-note">Example layout. It is not to scale.</p>
+</div>
+
+<div class="hj-sec">
+<h2>What Each Role Does</h2>
+<div class="hj-grid">
+<div class="hj-card hj-role"><h3>Tanks</h3><div class="hj-when">1 tank on the boss · no tank swap</div>
+<ul>
+<li><strong>Main tank:</strong> hold him in front of the doorway. Do not move him. Turn him away from the raid.</li>
+<li><strong>Wind Totem up:</strong> he attacks faster with each hit. Use a cooldown and call for the totem to die. Shield Wall and Last Stand are for the 4 totem burst at 30%.</li>
+<li>He hits the tank very hard. In logged wipes most late deaths were from his melee hits and the Rumblers.</li>
+<li><strong>If you are in the bubble</strong>, the second tank taunts until you are free.</li>
+<li><strong>Second tank (<span style="color:#F48CBA">Protection Paladin</span> is best):</strong> when an Earth Totem appears, get the Rumblers and hold them away from the healers. Consecration holds all of them. With no Earth Totem up, do damage to totems.</li>
+</ul></div>
+<div class="hj-card hj-role"><h3>Melee</h3><div class="hj-when">Behind the boss · go to each totem</div>
+<ul>
+<li>Stand behind him between pairs.</li>
+<li><strong>Totems up:</strong> go to them in the kill order. Fire, Wind, Water, Earth.</li>
+<li><strong>Fire and Water with a healer in the bubble:</strong> you stay on the Fire Totem. The ranged break the bubble.</li>
+<li>Do not use area attacks on totems or on Rumblers. It is lost damage.</li>
+<li><span style="color:#FFF468">Rogues</span> and <span style="color:#C69B6D">Warriors</span>: try Kick or Pummel on the first Chain Lightning. Tell the raid lead if it works. The guides do not say.</li>
+<li>Keep damage cooldowns for 30%.</li>
+</ul></div>
+<div class="hj-card hj-role"><h3>Ranged</h3><div class="hj-when">5 yd apart · change target fast</div>
+<ul>
+<li><strong>Stay 5 yd or more from all other players.</strong> Chain Lightning does 1,980 to 2,081 Nature damage and jumps to near players.</li>
+<li><strong>You are the fastest on totems.</strong> Change target the moment a pair appears. Call the pair in voice: "Fire and Water".</li>
+<li><strong>Bubble duty:</strong> the raid lead names 1 ranged player before the pull. That player changes to each bubble immediately. All ranged help if a healer or the tank is in it.</li>
+<li>Do not attack Rumblers. They go away with the Earth Totem.</li>
+<li><span style="color:#8788EE">Warlocks</span> and <span style="color:#FFFFFF">Shadow Priests</span>: DoTs stay on the boss. Use direct damage on totems.</li>
+<li>Keep damage cooldowns and trinkets for 30%.</li>
+</ul></div>
+<div class="hj-card hj-role"><h3>Healers</h3><div class="hj-when">3 healers for a first kill</div>
+<ul>
+<li><strong>1 healer on the tank.</strong> His health moves fast when a Wind Totem is up. Have a heal in cast at all times then.</li>
+<li><strong>2 healers on the raid.</strong> Chain Lightning and Flame Nova are the raid damage. Chain Lightning was about one fifth of all damage in a logged kill.</li>
+<li><strong>Player in a bubble:</strong> 625 each 1.5 s until the bubble breaks. Keep heals on that player.</li>
+<li><strong>If you are in the bubble</strong>, the other healers take your targets. Say it in voice before it lands if you can. The raid sees the bubble.</li>
+<li><strong>30%:</strong> use all healer cooldowns. <span style="color:#FF7C0A">Druid</span> Tranquility, <span style="color:#0070DD">Shaman</span> Mana Tide Totem, <span style="color:#FFFFFF">Priest</span> Prayer of Healing.</li>
+<li>Stay 5 yd from other players and away from the Rumblers.</li>
+</ul></div>
+</div>
+</div>
+
+<div class="hj-sec">
+<h2>Boss Abilities and Counters</h2>
+<p class="rs-note">Damage numbers are launch values from the guides, before resistance. The server can change them.</p>
+<div class="hj-grid">
+<div class="hj-card"><h3>Chain Lightning</h3><div class="hj-when">3 s cast · 5 s cooldown · all fight</div>
+<dl><dt>Does</dt><dd>1,980 to 2,081 Nature damage to 1 player. It jumps to near players, up to 5 targets.</dd>
+<dt>Counter</dt><dd>5 yd or more between ranged players. <span style="color:#0070DD">Shaman</span> Nature Resistance Totem. Greater Nature Protection Potion.</dd></dl></div>
+<div class="hj-card"><h3>Summon Totems</h3><div class="hj-when">All fight · 2 at a time · random pair</div>
+<dl><dt>Does</dt><dd>2 of the 4 totems appear. Totems take single target damage only.</dd>
+<dt>Counter</dt><dd>Call the pair. Kill in the order Fire, Wind, Water, Earth. Then go back to the boss.</dd></dl></div>
+<div class="hj-card"><h3>Flame Nova</h3><div class="hj-when">Fire Totem · pulses until the totem dies</div>
+<dl><dt>Does</dt><dd>503 to 528 Fire damage to all players. Each pulse is 20% stronger than the last. In one logged wipe it killed 7 players.</dd>
+<dt>Counter</dt><dd>Kill the Fire Totem first, each time.</dd></dl></div>
+<div class="hj-card"><h3>Furious Assault</h3><div class="hj-when">Wind Totem · on the boss</div>
+<dl><dt>Does</dt><dd>Each melee hit gives him 10% more attack speed. The stacks go away when the totem dies.</dd>
+<dt>Counter</dt><dd>Tank cooldown. Kill the Wind Totem second.</dd></dl></div>
+<div class="hj-card"><h3>Crushing Waters</h3><div class="hj-when">Water Totem · 1 random player</div>
+<dl><dt>Does</dt><dd>A water bubble holds the player. The player cannot act. 625 Nature damage each 1.5 s. The bubble has about 5,500 health. Most guides say that it stays after the totem dies.</dd>
+<dt>Counter</dt><dd>Break the bubble. A healer or the tank in a bubble comes first.</dd></dl></div>
+<div class="hj-card"><h3>Call of the Earth</h3><div class="hj-when">Earth Totem · 4 Rumblers, then more</div>
+<dl><dt>Does</dt><dd>Summons weak earth elementals while the totem lives. They go away when it dies.</dd>
+<dt>Counter</dt><dd>Second tank holds them. Kill the totem last.</dd></dl></div>
+<div class="hj-card"><h3>Totemic Resurgence</h3><div class="hj-when">Once · at about 30% health</div>
+<dl><dt>Does</dt><dd>He summons a totem for each element that is not up. Totems that are alive heal to full. All 4 are up.</dd>
+<dt>Counter</dt><dd>All cooldowns. Fire, Wind, Water, Earth. Have no totems alive when he gets to 32%.</dd></dl></div>
+</div>
+</div>
+
+<div class="hj-sec">
+<h2>Raid Lead Calls</h2>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>When</th><th>Boss does</th><th>Call</th></tr></thead><tbody>
+<tr><td>Before pull</td><td>&nbsp;</td><td>"Order is Fire, Wind, Water, Earth. Single target only. [Name] has bubble duty. Paladin has Rumblers. Cooldowns at 30."</td></tr>
+<tr><td>Pull</td><td>&nbsp;</td><td>"Ranged 5 yards apart. Melee behind."</td></tr>
+<tr><td>Each pair</td><td>2 totems</td><td>Name the pair and the first target: "Fire and Water. Fire first."</td></tr>
+<tr><td>Bubble</td><td>Crushing Waters</td><td>"[Name] in bubble." If a healer: "Ranged on the bubble now."</td></tr>
+<tr><td>Wind Totem up</td><td>Furious Assault</td><td>"Tank cooldown."</td></tr>
+<tr><td>Pair dead</td><td>&nbsp;</td><td>"Back to boss."</td></tr>
+<tr><td>35%</td><td>&nbsp;</td><td>"Stop damage on the boss if totems are up. Kill them first."</td></tr>
+<tr><td>About 30%</td><td>Totemic Resurgence</td><td>"All four. All cooldowns. Fire first."</td></tr>
+<tr><td>After the 4</td><td>Pairs again</td><td>"Kill him" if he is below 10%. But "Fire first" always.</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="hj-sec">
+<h2>Consumables for Elder Tangleclaw</h2>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>Who</th><th>Item</th><th>Why</th></tr></thead><tbody>
+<tr><td>Tank</td><td>Flask of the Titans, Greater Stoneshield Potion, Elixir of Greater Defense</td><td>His melee hits are the danger when a Wind Totem is up and at 30%.</td></tr>
+<tr><td>All</td><td>Greater Nature Protection Potion</td><td>Chain Lightning and Crushing Waters are Nature. It absorbs 1,950 to 3,250. Drink it at the pull.</td></tr>
+<tr><td>All</td><td>Greater Fire Protection Potion</td><td>Drink it at 30%. Flame Nova hits all players until the Fire Totem dies.</td></tr>
+<tr><td>All</td><td>Healthstone, Major Healing Potion, Stamina food</td><td>For the 4 totem burst.</td></tr>
+<tr><td>Healers</td><td>Major Mana Potion, Dark Rune or Demonic Rune</td><td>The fight is 4 to 5 minutes and the damage at 30% is high.</td></tr>
+<tr><td>Group buffs</td><td><span style="color:#0070DD">Shaman</span> Nature Resistance Totem</td><td>Chain Lightning was about one fifth of all damage in a logged kill.</td></tr>
+</tbody></table></div>
+<p class="rs-note">See the <a href="#consumables">Consumables</a> tab for the list by class.</p>
+</div>
+
+<div class="hj-sec">
+<h2>Loot</h2>
+<p class="rs-note">Listed by ConquestCapped and Method. We have not confirmed the list. Most items are item level 65. No tier tokens.</p>
+<div class="hj-scroll"><table class="hj-table"><thead><tr><th>Item</th><th>Slot</th></tr></thead><tbody>
+<tr><td>Corrupted Tangleclaw Shard</td><td>Quest item. 1 of 5 shards for the Brooch of the Wardens</td></tr>
+<tr><td>Blackmaw Chopper</td><td>Two-Hand Axe</td></tr>
+<tr><td>The Tangleclaw</td><td>Main Hand Fist Weapon, caster</td></tr>
+<tr><td>Totem of Elders</td><td>Totem (Shaman relic)</td></tr>
+<tr><td>Omenfur Pelt</td><td>Back</td></tr>
+<tr><td>Hands of the Ancestors</td><td>Hands, Leather, healer</td></tr>
+<tr><td>Greatbear Legguards</td><td>Legs, Leather, tank</td></tr>
+<tr><td>Warbelt of the Wildlord (rare, item level 75)</td><td>Waist, Mail</td></tr>
+<tr><td>Crown of the Blackmaw</td><td>Head, Plate</td></tr>
+<tr><td>Earthshaker Sabatons</td><td>Feet, Plate</td></tr>
+<tr><td>Skyhowl Spaulder (Method only)</td><td>Shoulder</td></tr>
+</tbody></table></div>
+</div>
+
+<p class="rs-note">Sources, 11 Dec 2026. Guides: <a href="https://umbralmarket.com/forever/guides/barrow-deeps/elder-tangleclaw" target="_blank" rel="noopener">Umbral Market</a>, <a href="https://conquestcapped.com/guides/wow-forever/elder-tangleclaw/" target="_blank" rel="noopener">ConquestCapped</a>, <a href="https://bytetavern.com/wow-forever-barrow-deeps-raid-guide/" target="_blank" rel="noopener">Byte Tavern</a>, <a href="https://frostyboost.com/blog/guides/wow-forever-barrow-deeps-raid-guide" target="_blank" rel="noopener">FrostyBoost</a>. We did not read the logs ourselves for this boss. Strategy version 1.1. We update it after our own kills.</p>
 </div>
 </div>
 <div class="rs-panel" id="valthalak">
@@ -1319,7 +1762,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
   function show(id){
     if(id.indexOf('valthalak-')===0)id='valthalak';
     if(id.indexOf('hyjal-')===0)id='hyjal';
-    if(['hyjal','valthalak','calling','onyxia','attunement','consumables'].indexOf(id)<0)id='hyjal';
+    if(id.indexOf('barrow-')===0)id='barrow';
+    if(['hyjal','barrow','valthalak','calling','onyxia','attunement','consumables'].indexOf(id)<0)id='hyjal';
     tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false');});
     document.querySelectorAll('.rs-panel').forEach(function(p){p.classList.toggle('on',p.id===id);});
   }
@@ -1437,6 +1881,12 @@ body.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){
 </script>
 <script id="hj-js">
 (function(){var p=document.getElementById('hyjal');if(!p)return;var m={hb1:'hyjal-bandalar',hb2:'hyjal-gloomlurker'};
+function go(){var h=location.hash.slice(1);for(var k in m){if(m[k]===h){p.querySelectorAll('.rs-sub button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.ph===k?'true':'false');});p.querySelectorAll('.ph').forEach(function(d){d.hidden=d.dataset.ph!==k;});}}}
+p.querySelectorAll('.rs-sub button').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+m[b.dataset.ph]);});});
+window.addEventListener('hashchange',go);go();})();
+</script>
+<script id="bd-js">
+(function(){var p=document.getElementById('barrow');if(!p)return;var m={bd1:'barrow-chillhowl',bd2:'barrow-tangleclaw'};
 function go(){var h=location.hash.slice(1);for(var k in m){if(m[k]===h){p.querySelectorAll('.rs-sub button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.ph===k?'true':'false');});p.querySelectorAll('.ph').forEach(function(d){d.hidden=d.dataset.ph!==k;});}}}
 p.querySelectorAll('.rs-sub button').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+m[b.dataset.ph]);});});
 window.addEventListener('hashchange',go);go();})();
