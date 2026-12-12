@@ -219,10 +219,34 @@ table.ft{width:100%;border-collapse:collapse;font-size:.92rem}
 .ft a{font-weight:600;text-decoration:none}
 .ft a:hover{text-decoration:underline}
 .rel{display:inline-flex;width:24px;height:24px;border-radius:5px;background:#1f7a3a;color:#fff;font-weight:700;font-size:.8rem;align-items:center;justify-content:center}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.gal a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.gal a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#05070c;cursor:zoom-in}
 .gal a:hover{border-color:var(--ember)}
-.gal img{display:block;width:100%;height:160px;object-fit:cover}
+.gal img{display:block;width:100%;height:104px;object-fit:contain;background:#05070c}
+.gal-hint{color:var(--muted);font-size:.86rem;margin:0 0 14px}
+.lb{position:fixed;inset:0;background:rgba(3,5,9,.95);z-index:300;display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:90vw;max-height:84vh;border:1px solid var(--line);border-radius:8px;background:#05070c}
+.lb-btn{position:absolute;background:rgba(20,26,36,.92);color:#fff;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:1.9rem;line-height:1;padding:8px 16px}
+.lb-btn:hover{border-color:var(--ember)}
+.lb-prev{left:18px}
+.lb-next{right:18px}
+.lb-x{top:18px;right:18px;font-size:1.3rem;padding:6px 12px}
+.lb-c{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--muted);font-size:.9rem}
+.cform{display:grid;gap:10px;margin:0 0 22px;max-width:620px}
+.cform input,.cform textarea{background:#0b0f16;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px;font:inherit;font-size:.95rem}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:var(--ember)}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.cform .send{display:flex;align-items:center;gap:12px}
+.cmsg{font-size:.9rem;color:var(--muted)}
+.cmsg.bad{color:#ff8a6a}
+.cmsg.good{color:#6fd37a}
+.cmt{border-top:1px solid var(--line);padding:14px 0}
+.cmt-h{display:flex;gap:10px;align-items:baseline;margin-bottom:4px}
+.cmt-h b{color:#fff}
+.cmt-h span{color:var(--muted);font-size:.82rem}
+.cmt-b{white-space:pre-wrap;color:var(--text);font-size:.95rem;line-height:1.55}
+.cnone{color:var(--muted)}
 .gal-empty{border:1px dashed var(--line);border-radius:12px;padding:46px 20px;text-align:center;color:var(--muted)}
 .side .card{padding:18px;margin-bottom:16px}
 .side h3{font-size:1rem;color:var(--steel);margin:0 0 12px}
@@ -283,6 +307,7 @@ table.ft{width:100%;border-collapse:collapse;font-size:.92rem}
       <a href="#description" data-tab="description" class="on">Description</a>
       <a href="#files" data-tab="files">Files</a>
       <a href="#gallery" data-tab="gallery">Gallery</a>
+      <a href="#comments" data-tab="comments">Comments</a>
       <a href="#changelog" data-tab="changelog">Changelog</a>
     </div>
 
@@ -314,7 +339,18 @@ table.ft{width:100%;border-collapse:collapse;font-size:.92rem}
         </div>
         <div class="card pane" id="tab-gallery">
           <h2>Gallery</h2>
-          <div class="gal"><a href="addon-images/mana-maximizer/001-MM-Main-Window.png" target="_blank" rel="noopener"><img src="addon-images/mana-maximizer/001-MM-Main-Window.png" alt="Mana Maximizer screenshot 1" loading="lazy"></a><a href="addon-images/mana-maximizer/002-MM-Settings.png" target="_blank" rel="noopener"><img src="addon-images/mana-maximizer/002-MM-Settings.png" alt="Mana Maximizer screenshot 2" loading="lazy"></a><a href="addon-images/mana-maximizer/003-MM-Blue-Dragon-Proc.png" target="_blank" rel="noopener"><img src="addon-images/mana-maximizer/003-MM-Blue-Dragon-Proc.png" alt="Mana Maximizer screenshot 3" loading="lazy"></a><a href="addon-images/mana-maximizer/004-Insight-Enchant-Proc.png" target="_blank" rel="noopener"><img src="addon-images/mana-maximizer/004-Insight-Enchant-Proc.png" alt="Mana Maximizer screenshot 4" loading="lazy"></a><a href="addon-images/mana-maximizer/005-Innervate.png" target="_blank" rel="noopener"><img src="addon-images/mana-maximizer/005-Innervate.png" alt="Mana Maximizer screenshot 5" loading="lazy"></a></div>
+          <p class="gal-hint">Click a picture to see it at full size. Then use the arrows, or the arrow keys, to go through them.</p><div class="gal" id="gal"><a href="addon-images/mana-maximizer/001-MM-Main-Window.png" data-i="0"><img src="addon-images/mana-maximizer/001-MM-Main-Window.png" alt="Mana Maximizer screenshot 1" loading="lazy"></a><a href="addon-images/mana-maximizer/002-MM-Settings.png" data-i="1"><img src="addon-images/mana-maximizer/002-MM-Settings.png" alt="Mana Maximizer screenshot 2" loading="lazy"></a><a href="addon-images/mana-maximizer/003-MM-Blue-Dragon-Proc.png" data-i="2"><img src="addon-images/mana-maximizer/003-MM-Blue-Dragon-Proc.png" alt="Mana Maximizer screenshot 3" loading="lazy"></a><a href="addon-images/mana-maximizer/004-Insight-Enchant-Proc.png" data-i="3"><img src="addon-images/mana-maximizer/004-Insight-Enchant-Proc.png" alt="Mana Maximizer screenshot 4" loading="lazy"></a><a href="addon-images/mana-maximizer/005-Innervate.png" data-i="4"><img src="addon-images/mana-maximizer/005-Innervate.png" alt="Mana Maximizer screenshot 5" loading="lazy"></a></div>
+        </div>
+        <div class="card pane" id="tab-comments">
+          <h2>Comments</h2>
+          <p class="gal-hint">Tell Mareeza what works, what does not work and what you want next. Your comment shows on this page at once.</p>
+          <form class="cform" id="cform" autocomplete="off">
+            <input id="cname" type="text" maxlength="40" placeholder="Your name or character name" required>
+            <textarea id="cbody" rows="4" maxlength="1200" placeholder="Your comment" required></textarea>
+            <input class="hp" id="cweb" type="text" tabindex="-1" aria-hidden="true">
+            <div class="send"><button class="btn primary" type="submit" id="csend">Send comment</button><span class="cmsg" id="cmsg"></span></div>
+          </form>
+          <div id="clist" class="cnone">Comments are loading&hellip;</div>
         </div>
         <div class="card pane cl" id="tab-changelog">
           <h3>Version 3.0<small>Dec 11, 2026</small></h3><ul><li>A test speaks of Serenity Field and shows its mana, with or without a trinket equipped.</li></ul><h3>Version 2.9<small>Dec 11, 2026</small></h3><ul><li>The Innervate test always shows the Serenity Field icon.</li></ul><h3>Version 2.8<small>Dec 11, 2026</small></h3><ul><li>The lit actions in the middle of the screen do not cover the advice line.</li></ul><h3>Version 2.7<small>Dec 11, 2026</small></h3><ul><li>The Calculations tab measures each block of text, so no text can cover another one.</li></ul><h3>Version 2.6<small>Dec 11, 2026</small></h3><ul><li>The test mode also shows the lit actions: ASK NOW and CLICK NOW.</li></ul><h3>Version 2.5<small>Dec 11, 2026</small></h3><ul><li>The main window shows the version in small text below the name.</li><li>A "Credits" text at the bottom of the main window shows the web page to copy.</li></ul><h3>Version 2.4<small>Dec 11, 2026</small></h3><ul><li>The settings window shows the version in small text below the name.</li><li>The credits show at the bottom of the settings window on each tab.</li></ul><h3>Version 2.3<small>Dec 11, 2026</small></h3><ul><li>A lit "ASK NOW" Innervate button shows in the middle of the screen when Blue Dragon, Insight or Spirit Tap starts. A click asks the first ready druid (it uses the addon Innervate Please).</li><li>A lit "CLICK NOW" frame shows on the trinket while Innervate is active.</li><li>Each proc shows how long it lasts.</li></ul><h3>Version 2.2<small>Dec 11, 2026</small></h3><ul><li>New name: Mana Maximizer. The old name was Mana Multiplier.</li><li>New Calculations tab: the approximate mana of each combination of amplifier and Spirit source.</li><li>The advice line tells you when to ask for Innervate and when to click the trinket.</li><li>The click bar shows on each amplifier, not only on Blue Dragon.</li></ul><h3>Version 2.1<small>Dec 11, 2026</small></h3><ul><li>Corrected mana estimate: the mana regeneration of your gear is no longer counted as Spirit regeneration.</li></ul><h3>Version 2.0<small>Dec 11, 2026</small></h3><ul><li>All mana numbers say "approx.".</li><li>The trinket shows the total with Blue Dragon.</li></ul><h3>Version 1.9<small>Dec 11, 2026</small></h3><ul><li>Close button on the window.</li></ul><h3>Version 1.8<small>Dec 11, 2026</small></h3><ul><li>All proc icons show in one place in the middle of the screen.</li></ul><h3>Version 1.7<small>Dec 11, 2026</small></h3><ul><li>Spirit consumables show their name and Spirit amount.</li><li>The trinket shows its Spirit amount and the extra mana.</li></ul><h3>Version 1.6<small>Dec 11, 2026</small></h3><ul><li>The middle of the screen shows the name and the effect of each proc below its icon.</li><li>One advice line shows what to click.</li></ul><h3>Version 1.5<small>Dec 11, 2026</small></h3><ul><li>Test mode: test buttons in the settings and the command /mm test.</li></ul><h3>Version 1.4<small>Dec 11, 2026</small></h3><ul><li>Pull-down menu with 16 alert sounds and a custom sound ID.</li></ul><h3>Version 1.3<small>Dec 11, 2026</small></h3><ul><li>Removed the combat log as a source of procs.</li></ul><h3>Version 1.2<small>Dec 11, 2026</small></h3><ul><li>Click bar with only the Spirit items that you have.</li><li>Estimate of the extra mana for each click.</li></ul><h3>Version 1.1<small>Dec 11, 2026</small></h3><ul><li>First version, with the name Mana Multiplier.</li></ul>
@@ -336,6 +372,14 @@ table.ft{width:100%;border-collapse:collapse;font-size:.92rem}
   </div>
 </main>
 
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb-btn lb-x" id="lbx" aria-label="Close">&#10005;</button>
+  <button class="lb-btn lb-prev" id="lbp" aria-label="Previous picture">&#8249;</button>
+  <img id="lbi" src="" alt="">
+  <button class="lb-btn lb-next" id="lbn" aria-label="Next picture">&#8250;</button>
+  <div class="lb-c" id="lbc"></div>
+</div>
+
 <footer>
   <div class="wrap">
     <div>&copy; <span id="yr"></span> Trade Genius, Inc. All rights reserved. Revenant is a Horde guild on WoW Forever.</div>
@@ -356,6 +400,76 @@ table.ft{width:100%;border-collapse:collapse;font-size:.92rem}
   document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.getAttribute('data-go'));document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});});});
   window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
   show((location.hash||'#description').slice(1));
+})();
+</script>
+<script>
+// Gallery: a click on a small picture opens the full size picture. Arrows and arrow keys go through them.
+(function(){
+  var gal=document.getElementById('gal'); if(!gal) return;
+  var links=[].slice.call(gal.querySelectorAll('a'));
+  var lb=document.getElementById('lb'),img=document.getElementById('lbi'),cnt=document.getElementById('lbc'),at=0;
+  function wrap(n){ if(n<0) return links.length-1; if(n>=links.length) return 0; return n; }
+  function show(n){ at=wrap(n); img.src=links[at].getAttribute('href'); img.alt=links[at].querySelector('img').alt;
+    cnt.textContent=(at+1)+' of '+links.length; lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); }
+  function hide(){ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); img.src=''; }
+  links.forEach(function(a,i){ a.addEventListener('click',function(e){ e.preventDefault(); show(i); }); });
+  document.getElementById('lbp').addEventListener('click',function(e){ e.stopPropagation(); show(at-1); });
+  document.getElementById('lbn').addEventListener('click',function(e){ e.stopPropagation(); show(at+1); });
+  document.getElementById('lbx').addEventListener('click',hide);
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target===img) hide(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key==='Escape') hide();
+    else if(e.key==='ArrowLeft') show(at-1);
+    else if(e.key==='ArrowRight') show(at+1);
+  });
+})();
+// Comments: /api/comments of this site. The text goes in with textContent, so a comment cannot bring in HTML.
+(function(){
+  var ADDON='mana-maximizer';
+  var list=document.getElementById('clist'),form=document.getElementById('cform');
+  if(!list||!form) return;
+  var msg=document.getElementById('cmsg'),send=document.getElementById('csend');
+  function when(s){ var d=new Date(s); return isNaN(d)?'':d.toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+  function draw(items){
+    list.textContent='';
+    if(!items||!items.length){ list.className='cnone'; list.textContent='No comments yet. Write the first one.'; return; }
+    list.className='';
+    items.forEach(function(c){
+      var d=document.createElement('div'); d.className='cmt';
+      var h=document.createElement('div'); h.className='cmt-h';
+      var b=document.createElement('b'); b.textContent=c.name||'Anonymous';
+      var t=document.createElement('span'); t.textContent=when(c.when);
+      h.appendChild(b); h.appendChild(t);
+      var p=document.createElement('div'); p.className='cmt-b'; p.textContent=c.body||'';
+      d.appendChild(h); d.appendChild(p); list.appendChild(d);
+    });
+  }
+  function load(){
+    fetch('/api/comments?addon='+encodeURIComponent(ADDON),{headers:{'Accept':'application/json'}})
+      .then(function(r){ return r.ok?r.json():Promise.reject(); })
+      .then(function(d){ draw(d.comments); })
+      .catch(function(){ list.className='cnone'; list.textContent='The comments cannot be read right now. Try again later.'; });
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('cname').value.trim(),body=document.getElementById('cbody').value.trim();
+    if(name.length<2||body.length<2){ msg.className='cmsg bad'; msg.textContent='Write your name and a comment.'; return; }
+    send.disabled=true; msg.className='cmsg'; msg.textContent='Sending…';
+    fetch('/api/comments',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({addon:ADDON,name:name,body:body,website:document.getElementById('cweb').value})})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,status:r.status,d:d}; }); })
+      .then(function(x){
+        send.disabled=false;
+        if(x.ok){ msg.className='cmsg good'; msg.textContent='Thank you. Your comment is on the page.';
+          document.getElementById('cbody').value=''; load(); return; }
+        msg.className='cmsg bad';
+        msg.textContent = x.status===429 ? 'You sent too many comments. Try again in 10 minutes.'
+          : (x.status===503 ? 'The comments cannot be saved right now. Try again later.' : 'The comment was not accepted. Check the name and the text.');
+      })
+      .catch(function(){ send.disabled=false; msg.className='cmsg bad'; msg.textContent='The comment was not sent. Check your connection.'; });
+  });
+  load();
 })();
 </script>
 <script>
