@@ -180,21 +180,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 .addon-card li a:after{content:' \2197';color:var(--muted);font-size:.8em}
 .addon-card .go{margin-top:auto;padding-top:6px;font-weight:600;font-size:.9rem;color:var(--ember2);text-decoration:none}
 .addon-card .go:hover{text-decoration:underline}
-.addon-card li a.dl:after{content:' \2193'}
-.dl-head{margin:0 0 6px}
-.dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:22px}
-.dl-card{display:flex;flex-direction:column;gap:12px;color:var(--text);scroll-margin-top:90px}
-.dl-card .who{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
-.dl-card h3{font-family:Cinzel,serif;font-size:1.35rem;margin:0;color:var(--ember2)}
-.dl-card .ver{color:var(--muted);font-size:.8rem}
-.dl-card p{color:var(--text);font-size:.95rem;margin:0}
-.dl-card ul{margin:0;padding-left:20px;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:5px}
-.dl-card code,.dl-how code{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--steel)}
-.dl-card .btn{margin-top:auto;align-self:flex-start;padding:11px 22px;font-size:.95rem}
-.dl-card .meta{color:var(--muted);font-size:.8rem}
-.dl-how{margin-top:26px}
-.dl-how h3{font-family:Cinzel,serif;font-size:1.1rem;margin:0 0 10px;color:var(--steel)}
-.dl-how ol{margin:0;padding-left:22px;color:var(--muted);font-size:.95rem;display:flex;flex-direction:column;gap:6px}
+.addon-card li a.pg:after{content:' \2192'}
 </style>
 </head>
 <body>
@@ -223,7 +209,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 <header class="addons-hero" id="top">
   <div class="wrap">
     <h1>Addons by Revenant Guild Members</h1>
-    <p>Revenant members make World of Warcraft addons. Click an addon to open it on CurseForge, or click a name to see that member&rsquo;s CurseForge page. Some addons are a <a href="#downloads" style="color:var(--ember2)">direct download</a> from this page.</p>
+    <p>Revenant members make World of Warcraft addons. Click an addon to open it on CurseForge, or click a name to see that member&rsquo;s CurseForge page. Addons with a right arrow (&rarr;) are not on CurseForge: they have a download page on this site.</p>
   </div>
 </header>
 
@@ -233,28 +219,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
     <div class="addon-grid">
       <div class="card addon-card"><div class="who"><h3><a href="https://www.curseforge.com/members/devspeed/projects" target="_blank" rel="noopener">DevSpeed</a></h3><span class="count">9 addons</span></div><ul><li><a href="https://www.curseforge.com/wow/addons/fogbuddy" target="_blank" rel="noopener">FogBuddy</a></li><li><a href="https://www.curseforge.com/wow/addons/lagbuddy-wow-performance-analyzer" target="_blank" rel="noopener">LagBuddy - WoW Performance Analyzer</a></li><li><a href="https://www.curseforge.com/wow/addons/mage-book-tracker-phases-1-4" target="_blank" rel="noopener">Mage Book Tracker (Phases 1-4)</a></li><li><a href="https://www.curseforge.com/wow/addons/quest-log-xp" target="_blank" rel="noopener">Quest Log XP</a></li><li><a href="https://www.curseforge.com/wow/addons/speedy-autoquest" target="_blank" rel="noopener">Speedy AutoQuest</a></li><li><a href="https://www.curseforge.com/wow/addons/speedy-quicktarget" target="_blank" rel="noopener">Speedy QuickTarget</a></li><li><a href="https://www.curseforge.com/wow/addons/uibuddy-forever-ui-tweaks" target="_blank" rel="noopener">UIBuddy - Forever UI Tweaks</a></li><li><a href="https://www.curseforge.com/wow/addons/vendoredge" target="_blank" rel="noopener">VendorEdge</a></li><li><a href="https://www.curseforge.com/wow/addons/yet-another-totem-status" target="_blank" rel="noopener">Yet Another Totem Status</a></li></ul><a class="go" href="https://www.curseforge.com/members/devspeed/projects" target="_blank" rel="noopener">DevSpeed on CurseForge &rarr;</a></div>
       <div class="card addon-card"><div class="who"><h3><a href="https://www.curseforge.com/members/emerge/projects" target="_blank" rel="noopener">Emerge</a></h3><span class="count">1 addon</span></div><ul><li><a href="https://www.curseforge.com/wow/addons/forevermybis-fmb" target="_blank" rel="noopener">ForeverMyBIS (FMB) - Forever My BIS</a></li></ul><a class="go" href="https://www.curseforge.com/members/emerge/projects" target="_blank" rel="noopener">Emerge on CurseForge &rarr;</a></div>
-      <div class="card addon-card"><div class="who"><h3><a href="https://www.curseforge.com/members/mareeza/projects" target="_blank" rel="noopener">Mareeza</a></h3><span class="count">3 addons</span></div><ul><li><a href="https://www.curseforge.com/wow/addons/innervate-please" target="_blank" rel="noopener">Innervate Please</a></li><li><a class="dl" href="#mana-multiplier">Mana Multiplier</a></li><li><a class="dl" href="#pom-bounce">PoM Bounce</a></li></ul><a class="go" href="https://www.curseforge.com/members/mareeza/projects" target="_blank" rel="noopener">Mareeza on CurseForge &rarr;</a></div>
+      <div class="card addon-card"><div class="who"><h3><a href="https://www.curseforge.com/members/mareeza/projects" target="_blank" rel="noopener">Mareeza</a></h3><span class="count">3 addons</span></div><ul><li><a href="https://www.curseforge.com/wow/addons/innervate-please" target="_blank" rel="noopener">Innervate Please</a></li><li><a class="pg" href="mana-multiplier.html">Mana Multiplier</a></li><li><a class="pg" href="pom-bounce.html">PoM Bounce</a></li></ul><a class="go" href="https://www.curseforge.com/members/mareeza/projects" target="_blank" rel="noopener">Mareeza on CurseForge &rarr;</a></div>
       <div class="card addon-card"><div class="who"><h3><a href="https://www.curseforge.com/members/martinfort/projects" target="_blank" rel="noopener">Martinfort</a></h3><span class="count">5 addons</span></div><ul><li><a href="https://www.curseforge.com/wow/addons/guild-muster" target="_blank" rel="noopener">Guild Muster - Revenant</a></li><li><a href="https://www.curseforge.com/wow/addons/owl-info-bar" target="_blank" rel="noopener">Owl Info Bar</a></li><li><a href="https://www.curseforge.com/wow/addons/owlmap" target="_blank" rel="noopener">OwlMap</a></li><li><a href="https://www.curseforge.com/wow/addons/pigeon-frames" target="_blank" rel="noopener">Pigeon Frames</a></li><li><a href="https://www.curseforge.com/wow/addons/revenant-clock" target="_blank" rel="noopener">Revenant Clock</a></li></ul><a class="go" href="https://www.curseforge.com/members/martinfort/projects" target="_blank" rel="noopener">Martinfort on CurseForge &rarr;</a></div>
-    </div>
-  </div>
-</section>
-<section id="downloads">
-  <div class="wrap">
-    <h2 class="dl-head">Direct Downloads</h2>
-    <p class="lead">These addons are not on CurseForge. Download the zip file from this page and install it by hand.</p>
-    <div class="dl-grid">
-      <div class="card dl-card" id="mana-multiplier"><div class="who"><h3>Mana Multiplier</h3><span class="ver">Version 1.6 &bull; by Mareeza</span></div><p>Mana Multiplier tells you when a Spirit or mana proc starts, so that you get the most mana from it. It lights up and plays a sound for Darkmoon Card: Blue Dragon, Insight, Spirit Tap, Innervate and Serenity Field. It works in combat.</p><ul><li>The icon, the name and the effect of each proc show in the middle of the screen.</li><li>A click bar shows your Spirit trinket and your Spirit consumables, with an estimate of the extra mana of each click.</li><li>A menu of alert sounds, proc counters and a test mode.</li><li>Settings: the gear icon or <code>/mm</code>. Test alert: <code>/mm test all</code>.</li></ul><a class="btn primary" href="downloads/ManaMultiplier-1.6.zip" download>Download Mana Multiplier 1.6 (zip)</a><div class="meta">WoW: Forever &bull; 21 KB &bull; addon folder <code>ManaMultiplier</code> &bull; MIT license</div></div>
-      <div class="card dl-card" id="pom-bounce"><div class="who"><h3>PoM Bounce</h3><span class="ver">Version 2.2 &bull; by Mareeza</span></div><p>PoM Bounce is a click-to-cast button for priests. The button follows your Prayer of Mending from player to player. Click it to cast a heal on the player who carries the Prayer of Mending, which makes it bounce. It works in combat.</p><ul><li>More buttons show the Prayer of Mending of the other priests in your group.</li><li>Select the spell from a menu of the priest direct healing spells and ranks. The default is Lesser Heal Rank 1. A right-click spell is optional.</li><li>A demo mode (<code>/pom demo</code>) and a capture mode that records each change of a Prayer of Mending buff.</li><li>Settings: the gear icon, the minimap button or <code>/pom</code>. Commands: <code>/pom help</code>.</li></ul><a class="btn primary" href="downloads/PoMBounce-2.2.zip" download>Download PoM Bounce 2.2 (zip)</a><div class="meta">WoW: Forever &bull; 28 KB &bull; addon folder <code>PoMBounce</code> &bull; MIT license</div></div>
-    </div>
-    <div class="card dl-how">
-      <h3>How to install</h3>
-      <ol>
-        <li>Download the zip file.</li>
-        <li>Exit World of Warcraft.</li>
-        <li>Unzip the file. You get one folder with the name of the addon.</li>
-        <li>Move that folder into <code>World of Warcraft/_forever_/Interface/AddOns</code>.</li>
-        <li>Start World of Warcraft. On the character screen, open AddOns and make sure that the addon has a check mark.</li>
-      </ol>
     </div>
   </div>
 </section>
