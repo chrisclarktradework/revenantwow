@@ -314,8 +314,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
       <li class="hide"><a class="link" href="index.html#raids">Raid Times</a></li>
       <li class="hide"><a class="link" href="index.html#apply">Apply</a></li>
       <li><a class="link on" href="roster.html">Roster</a></li>
-      <li class="dd"><a class="link" href="roster.html#team">Raid Teams</a><ul class="sub"><!--TEAMSNAV--><li><a href="roster.html#team-coffee-geist-team">Coffee Geist Team</a></li><li><a href="roster.html#team-peek-monday-40">Peek Monday 40-Man</a></li><li><a href="roster.html#team-zerxspeed-tuesday-20">ZerxSpeed Tuesday 20-Man</a></li><li><a href="roster.html#team-zerxspeed-wednesday-10">ZerxSpeed Wednesday 10-Man</a></li><li><a href="roster.html#team-mareeza-calling-40">Mareeza The Calling 40-Man</a></li><li><a href="roster.html#team-dalian-wednesday-20">Dalian Wednesday Progression 20-Man</a></li><li><a href="roster.html#team-peek-thursday-20">Peek Thursday Progression 20-Man</a></li><li><a href="roster.html#team-onyxia-week1-40">Week 1 Onyxia Guild Run 40-Man</a></li><li><a href="roster.html#team-onyxia-day1-40">Onyxia Day 1 Guild Run 40-Man</a></li><li><a href="roster.html#team-ony-attune-tuesday-10">Last Chance Onyxia Attunement 10-Man</a></li><li><a href="roster.html#team-hojers-friday-10">Mister Hojer&#x27;s Neighborhood Friday 10-Man</a></li><li><a href="roster.html#team-hojers-saturday-20">Mister Hojer&#x27;s Neighborhood Saturday 20-Man</a></li><li><a href="roster.html#team-sovamere-sunday-10">Sovamere&#x27;s Sloppy Seconds Sunday 10-Man</a></li><!--/TEAMSNAV--></ul></li>
-      <li class="dd"><a class="link" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#hyjal">Hyjal Summit</a></li><li><a href="raid-strats.html#barrow">Barrow Deeps</a></li><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#attunement">Onyxia Attunement</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li></ul></li>
+      <li class="dd"><a class="link" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#hyjal">Hyjal Summit</a></li><li><a href="raid-strats.html#barrow">Barrow Deeps</a></li><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#attunement">Onyxia Attunement</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li><li><a href="raid-strats.html#mareeza">Mareeza Raid Assignments</a></li></ul></li>
       <li><a class="link" href="addons.html">Revenant Addons</a></li>
       <li><a class="link rla" href="https://rla.revenantwow.com" target="_blank" rel="noopener">RLA</a></li>
       <li class="dli"><a class="disc" href="https://discord.gg/revenantwow" target="_blank" rel="noopener">Discord</a></li>
@@ -345,7 +344,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   </div></div>
 
   <div class="subnav"><div class="wrap"><div class="subtabs" id="subtabs" role="tablist">
-    <button role="tab" data-t="roster" class="on">Roster</button><button role="tab" data-t="predictions">Predictions</button><button role="tab" data-t="track">Prediction vs Actual</button><button role="tab" data-t="analytics">Analytics</button><button role="tab" data-t="team">Raid<br>Teams</button><button role="tab" data-t="ony">Onyxia<br>Attunement</button>
+    <button role="tab" data-t="roster" class="on">Roster</button><button role="tab" data-t="predictions">Predictions</button><button role="tab" data-t="track">Prediction vs Actual</button><button role="tab" data-t="analytics">Analytics</button><button role="tab" data-t="ony">Onyxia<br>Attunement</button>
   </div></div></div>
   <div class="wrap">
    <div class="tab" id="tab-predictions">
@@ -1087,7 +1086,7 @@ function start(D){
   }
   ['oq','of','ot'].forEach(function(id){$(id).addEventListener('input',renderOny)});
   /* ---------- sub tabs ---------- */
-  function showTab(t){var hs=t;if(/^team-/.test(t)){var ti=(D.teams||[]).findIndex(function(x){return 'team-'+x.slug===t});if(ti>=0){TMI=ti;TM=D.teams[ti]}t='team'}if(!$('tab-'+t))t='roster';if(t==='team'&&TM)hs='team-'+TM.slug;else hs=t;
+  function showTab(t){var hs=t;if(/^team-/.test(t)){var ti=(D.teams||[]).findIndex(function(x){return 'team-'+x.slug===t});if(ti>=0){TMI=ti;TM=D.teams[ti]}t='team'}if(!$('tab-'+t)||t==='team')t='roster';if(t==='team'&&TM)hs='team-'+TM.slug;else hs=t;
     [].forEach.call($('subtabs').children,function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
     [].forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.toggle('on',x.id==='tab-'+t)});
     try{history.replaceState(null,'','#'+hs)}catch(e){}

@@ -311,8 +311,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <li class="hide"><a class="link" href="index.html#raids">Raid Times</a></li>
       <li class="hide"><a class="link" href="index.html#apply">Apply</a></li>
       <li><a class="link" href="roster.html">Roster</a></li>
-      <li class="dd"><a class="link" href="roster.html#team">Raid Teams</a><ul class="sub"><!--TEAMSNAV--><li><a href="roster.html#team-coffee-geist-team">Coffee Geist Team</a></li><li><a href="roster.html#team-peek-monday-40">Peek Monday 40-Man</a></li><li><a href="roster.html#team-zerxspeed-tuesday-20">ZerxSpeed Tuesday 20-Man</a></li><li><a href="roster.html#team-zerxspeed-wednesday-10">ZerxSpeed Wednesday 10-Man</a></li><li><a href="roster.html#team-mareeza-calling-40">Mareeza The Calling 40-Man</a></li><li><a href="roster.html#team-dalian-wednesday-20">Dalian Wednesday Progression 20-Man</a></li><li><a href="roster.html#team-peek-thursday-20">Peek Thursday Progression 20-Man</a></li><li><a href="roster.html#team-onyxia-week1-40">Week 1 Onyxia Guild Run 40-Man</a></li><li><a href="roster.html#team-onyxia-day1-40">Onyxia Day 1 Guild Run 40-Man</a></li><li><a href="roster.html#team-ony-attune-tuesday-10">Last Chance Onyxia Attunement 10-Man</a></li><li><a href="roster.html#team-hojers-friday-10">Mister Hojer&#x27;s Neighborhood Friday 10-Man</a></li><li><a href="roster.html#team-hojers-saturday-20">Mister Hojer&#x27;s Neighborhood Saturday 20-Man</a></li><li><a href="roster.html#team-sovamere-sunday-10">Sovamere&#x27;s Sloppy Seconds Sunday 10-Man</a></li><!--/TEAMSNAV--></ul></li>
-      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#hyjal">Hyjal Summit</a></li><li><a href="raid-strats.html#barrow">Barrow Deeps</a></li><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#attunement">Onyxia Attunement</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li></ul></li>
+      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#hyjal">Hyjal Summit</a></li><li><a href="raid-strats.html#barrow">Barrow Deeps</a></li><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#attunement">Onyxia Attunement</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li><li><a href="raid-strats.html#mareeza">Mareeza Raid Assignments</a></li></ul></li>
       <li><a class="link" href="addons.html">Revenant Addons</a></li>
       <li><a class="link rla" href="https://rla.revenantwow.com" target="_blank" rel="noopener">RLA</a></li>
       <li class="dli"><a class="disc" href="https://discord.gg/revenantwow" target="_blank" rel="noopener">Discord</a></li>
@@ -333,6 +332,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="onyxia">Onyxia</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="attunement">Onyxia Attunement</button>
       <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="consumables">Consumables</button>
+      <button class="rs-tab" type="button" role="tab" aria-selected="false" data-tab="mareeza">Mareeza Raid Assignments</button>
     </div>
   </div>
 </header>
@@ -4012,6 +4012,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 </tbody></table></div>
 <p class="rs-note">Gold and XP are the Classic quest values (classicdb.ch and warcraft.wiki.gg). Some Forever guides show other XP numbers for step 3. Check the quest window in game. Quest order and group sizes: Warcraft Tavern, wow.gg and classicwowforever.com Forever guides (Dec 2026).</p>
     </div>
+    <div class="rs-panel" id="mareeza">
+<h2>Mareeza Raid Assignments</h2>
+<p>Raid team assignments and spreadsheets from Mareeza. Generic sheets use slot codes (T tank, H healer, M melee, R ranged). Team sheets have player names. Download a sheet and open it in Excel.</p>
+<h3>Generic sheets</h3>
+<ul>
+<li><strong>Onyxia 40 Assignments</strong> (15 Dec 2026): comp, slot jobs for every phase, buffs, Fireball tanks, Fear Ward and Tremor, Soulstones and wipe plan, position maps. <a href="downloads/Onyxia-Assignments-by-Mareeza.xlsx?v=20261215b" download>Download (.xlsx)</a></li>
+</ul>
+<h3>Raid team sheets</h3>
+<p>Coming soon. Team sheets with player names go here.</p>
+    </div>
     <div class="rs-panel" id="consumables">
 
 <h2>Consumables by Class</h2>
@@ -4040,7 +4050,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
     if(id.indexOf('valthalak-')===0)id='valthalak';
     if(id.indexOf('hyjal-')===0)id='hyjal';
     if(id.indexOf('barrow-')===0)id='barrow';
-    if(['hyjal','barrow','valthalak','calling','onyxia','attunement','consumables'].indexOf(id)<0)id='hyjal';
+    if(['hyjal','barrow','valthalak','calling','onyxia','attunement','consumables','mareeza'].indexOf(id)<0)id='hyjal';
     tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false');});
     document.querySelectorAll('.rs-panel').forEach(function(p){p.classList.toggle('on',p.id===id);});
   }
