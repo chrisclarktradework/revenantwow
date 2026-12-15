@@ -7,7 +7,7 @@
 const { app } = require('@azure/functions');
 const { TableClient } = require('@azure/data-tables');
 
-const ADDONS = ['mana-maximizer', 'pom-bounce'];
+const ADDONS = ['mana-maximizer', 'pom-bounce', 'shadow-priest-dot-timers'];
 const ALLOWED_ORIGINS = [
   'https://www.revenantwow.com',
   'https://revenantwow.com',
