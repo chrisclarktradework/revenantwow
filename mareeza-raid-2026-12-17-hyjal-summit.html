@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyjal Summit 20 · Thu 17 Dec 2026 | Mareeza Raid Assignments | Revenant</title>
+<meta name="description" content="Revenant Guild Raid Strategies">
+<meta property="og:title" content="Raid Strats | Revenant">
+<meta property="og:description" content="Revenant Guild Raid Strategies">
+<meta property="og:image" content="https://www.revenantwow.com/revenant-banner.jpg">
+<meta property="og:url" content="https://www.revenantwow.com/raid-strats.html">
+<link rel="icon" type="image/png" href="revenant-icon.png">
+<link rel="apple-touch-icon" href="revenant-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0605;
+  --bg2:#150908;
+  --panel:#170d0b;
+  --panel2:#1f1210;
+  --line:#3b1c15;
+  --ember:#c9341f;
+  --ember2:#e8593a;
+  --steel:#d8d0c8;
+  --text:#ece3db;
+  --muted:#a89088;
+  --ok:#8fd18f;
+  --bad:#ff8a80;
+  --discord:#5865f2;
+  --rla:#e3261b;
+  --rla-hi:#ff5a43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ember2)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:.04em;margin:0 0 .5rem}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--steel)}
+h3{font-size:1.15rem;color:var(--ember2)}
+p{margin:0 0 1rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(10,6,5,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--steel);font-family:Cinzel,serif;font-weight:800;letter-spacing:.12em;font-size:1rem}
+.brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;align-items:center}
+.nav a.link{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500}
+.nav a.link:hover{color:var(--text)}
+.nav a.disc{background:var(--discord);color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;padding:7px 12px;border-radius:6px}
+
+
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 520px at 50% -10%,rgba(201,52,31,.22),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg));
+  border-bottom:1px solid var(--line)}
+.hero .wrap{padding:56px 16px 64px;text-align:center}
+.hero img.logo{width:min(760px,94vw);height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(201,52,31,.22)}
+.discord-band .crest{width:72px;height:72px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(88,101,242,.4)}
+.discord-band .lhs{display:flex;gap:18px;align-items:center}
+.hero .tag{margin:26px auto 8px;font-family:Cinzel,serif;font-size:clamp(1.1rem,2.5vw,1.5rem);color:var(--steel);letter-spacing:.08em}
+.hero .sub{max-width:640px;margin:0 auto 26px;color:var(--muted);font-size:1.05rem}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn.primary{background:linear-gradient(180deg,#d63b24,#8f1c10);color:#fff;box-shadow:0 8px 24px rgba(201,52,31,.3)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.discord{background:var(--discord);color:#fff;box-shadow:0 8px 24px rgba(88,101,242,.25)}
+.btn.discord:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn.ghost:hover{border-color:var(--ember)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn svg{width:20px;height:20px;fill:currentColor}
+
+section{padding:64px 0}
+section+section{border-top:1px solid var(--line)}
+.lead{color:var(--muted);max-width:760px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:28px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:22px}
+.card .time{font-family:Cinzel,serif;font-size:1.7rem;font-weight:800;color:var(--ember2);line-height:1.1}
+.card .name{font-weight:600;margin:8px 0 6px;color:var(--steel)}
+.card p{color:var(--muted);font-size:.95rem;margin:0}
+.card.coffee{border-color:#5a2e1c}
+.pill{display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-bottom:10px}
+.note{margin-top:22px;color:var(--muted);font-size:.95rem}
+.values{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:28px}
+
+.discord-band{background:linear-gradient(90deg,rgba(88,101,242,.16),rgba(88,101,242,.04));border:1px solid rgba(88,101,242,.4);border-radius:14px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-top:32px}
+.discord-band h3{color:#fff;margin:0 0 4px;font-family:Inter,sans-serif;letter-spacing:0;font-size:1.2rem}
+.discord-band p{margin:0;color:var(--muted)}
+.discord-band a.url{font-size:1.15rem;font-weight:600;color:#c7ccff;word-break:break-all}
+
+form{margin-top:28px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:28px}
+.row{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.row3{display:grid;gap:18px;grid-template-columns:1fr 1fr 1fr}
+@media(max-width:760px){.row,.row3{grid-template-columns:1fr}}
+select:disabled{opacity:.5}
+fieldset .field{margin-bottom:6px}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
+.field{margin-bottom:18px}
+.help{color:var(--muted);font-size:.82rem;margin:4px 0 0}
+input[type=text],select,textarea{width:100%;background:#0f0807;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px 12px;font:inherit;font-size:.96rem}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23a89088' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+select option,select optgroup{background:#15100e;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(201,52,31,.5);outline-offset:1px;border-color:var(--ember)}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 18px}
+legend{font-weight:600;font-size:.92rem;padding:0 6px}
+.opts{display:grid;gap:8px 18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{display:flex;align-items:flex-start;gap:9px;font-weight:400;font-size:.95rem;cursor:pointer;padding:6px 4px}
+.opt input{margin-top:4px;accent-color:var(--ember)}
+.opt small{display:block;color:var(--muted);font-size:.8rem}
+.hp{position:absolute;left:-9999px;top:-9999px}
+.status{margin-top:14px;font-weight:500;min-height:1.4em}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
+.req{color:var(--ember2)}
+
+.burger{display:none;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;width:42px;height:38px;align-items:center;justify-content:center;cursor:pointer;color:var(--text);padding:0}
+.burger svg{display:block}
+.nav .disc.mob{display:none}
+.navr{display:flex;align-items:center;gap:10px}
+@media(max-width:760px){
+  .burger,.nav .disc.mob{display:inline-flex}
+  .nav ul{position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0d0706;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.6);padding:4px 16px 14px;display:none}
+  .nav.open ul{display:flex}
+  .nav ul li.hide{display:block}
+  .nav ul li.dli{display:none}
+  .nav ul a.link{display:block;padding:13px 4px;font-size:1rem;border-bottom:1px solid rgba(59,28,21,.6)}
+  .nav ul a.link.on{border-bottom:1px solid rgba(59,28,21,.6);padding-bottom:13px;color:#fff;box-shadow:inset 3px 0 0 var(--ember);padding-left:12px}
+}
+.nav a.link.rla{color:var(--rla-hi);font-weight:600}
+.nav a.link.rla:hover{color:#fff}
+#rla{background:
+  radial-gradient(700px 380px at 12% 0%,rgba(227,38,27,.20),transparent 65%),
+  linear-gradient(180deg,#120605,var(--bg));
+  border-bottom:1px solid var(--line)}
+.rla-card{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:center;background:linear-gradient(180deg,rgba(40,10,8,.85),rgba(18,8,6,.9));border:1px solid rgba(227,38,27,.45);border-radius:16px;padding:32px;box-shadow:0 0 0 1px rgba(227,38,27,.08),0 24px 70px rgba(227,38,27,.16)}
+.rla-card img.rla-logo{width:240px;height:240px;border-radius:50%;display:block;box-shadow:0 0 0 2px rgba(227,38,27,.55),0 0 46px rgba(227,38,27,.35)}
+.rla-card h2{color:#fff;margin-bottom:.35rem}
+.rla-card h2 span{color:var(--rla-hi)}
+.rla-card .pill{border-color:rgba(227,38,27,.55);color:var(--rla-hi)}
+.rla-card .lead{color:var(--text);font-size:1.05rem;max-width:none}
+.rla-card .soon{color:var(--muted);margin-bottom:22px}
+.rla-card .btns{justify-content:flex-start}
+.btn.rla{background:linear-gradient(180deg,#ef3526,#9c140c);color:#fff;box-shadow:0 8px 26px rgba(227,38,27,.38)}
+.btn.rla:hover{filter:brightness(1.1)}
+.rla-credits{margin-top:24px;padding-top:18px;border-top:1px solid rgba(227,38,27,.25);color:var(--muted);font-size:.9rem}
+.rla-credits p{margin:0 0 6px}
+.rla-credits a{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .rla-card{grid-template-columns:1fr;gap:22px;padding:24px 18px;text-align:center}
+  .rla-card img.rla-logo{width:170px;height:170px;margin:0 auto}
+  .rla-card .btns{justify-content:center}
+}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.nav ul li.dd{position:relative}
+#navmenu .sub{display:none;position:absolute;top:100%;left:-14px;flex-direction:column;align-items:stretch;gap:0;min-width:280px;padding:8px 0;margin:0;list-style:none;background:#0d0706;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.6);z-index:80}
+#navmenu li.dd:hover>.sub,#navmenu li.dd:focus-within>.sub{display:flex}
+#navmenu .sub a{display:block;padding:9px 16px;color:var(--muted);font-size:.9rem;white-space:nowrap;text-decoration:none;border:0}
+#navmenu .sub a:hover,#navmenu .sub a:focus{color:#fff;background:rgba(232,89,58,.12)}
+#navmenu li.dd>a.link:after{content:' \25BE';font-size:.75em}
+@media(max-width:760px){#navmenu .sub{display:flex;position:static;min-width:0;box-shadow:none;border:0;border-radius:0;background:none;padding:0 0 8px 14px}#navmenu .sub a{padding:9px 4px;font-size:.92rem;border-bottom:1px solid rgba(59,28,21,.35)}}
+
+.rs-hero{padding:56px 0 26px;text-align:center;background:radial-gradient(900px 300px at 50% 0,rgba(201,52,31,.18),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
+.rs-hero h1{font-family:Cinzel,serif;font-weight:800;letter-spacing:.04em;margin:0 0 10px;color:#fff;font-size:clamp(1.8rem,4vw,2.6rem)}
+.rs-hero p{color:var(--muted);max-width:680px;margin:0 auto}
+.rs-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 0}
+.rs-tab{font-family:Cinzel,serif;font-weight:700;font-size:1.05rem;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer}
+.rs-tab[aria-selected=true]{background:linear-gradient(180deg,#a8321f,#7a1f14);color:#fff;border-color:#c9341f}
+.rs-panel{display:none}.rs-panel.on{display:block}
+.rs-panel img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.rs-panel h2{font-family:Cinzel,serif;color:var(--ember2);margin:34px 0 12px;font-size:1.5rem}
+.rs-panel h3{font-family:Cinzel,serif;color:#fff;margin:22px 0 8px;font-size:1.15rem}
+.rs-panel ul{margin:0 0 6px;padding-left:20px}.rs-panel li{margin:4px 0;line-height:1.5}
+.rs-panel p{line-height:1.6}
+.rs-sub{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.rs-sub button{padding:7px 16px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;font-weight:600}
+.rs-sub button[aria-selected=true]{background:rgba(232,89,58,.18);border-color:var(--ember2);color:#fff}
+.rs-note{color:var(--muted);font-size:.9rem}
+.rs-panel code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
+.rs-panel a{color:var(--ember2)}
+.rs-table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:.95rem}
+.rs-table th,.rs-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.rs-table th{background:rgba(201,52,31,.25);color:#fff;font-family:Cinzel,serif}
+.rs-table td:first-child{background:rgba(255,255,255,.03);min-width:190px}
+.rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.rs-panel code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
+.rs-panel a{color:var(--ember2)}
+.rs-grid{grid-template-columns:1fr}}
+
+.ab{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:22px}
+.ab .va-card h3{margin:0 0 4px}.ab .when{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.ab dl{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 10px;font-size:.93rem}
+.ab dt{color:var(--muted)}.ab dd{margin:0}
+.ab .ctr dd{color:var(--ok)}
+
+
+.va-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:24px}
+.va-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:20px}
+.va-card .big{font-family:Cinzel,serif;font-size:1.9rem;font-weight:800;color:var(--ember2);line-height:1.1}
+.va-card .name{font-weight:600;margin:8px 0 6px;color:var(--steel)}
+.va-card p{color:var(--muted);font-size:.95rem;margin:0}
+
+
+.vm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px}
+@media(max-width:820px){.vm{grid-template-columns:1fr}}
+.vm ol{margin:0;padding-left:22px}.vm li{margin:7px 0}
+
+
+.tl{margin-top:22px;display:grid;gap:10px}
+.tlr{display:grid;grid-template-columns:120px minmax(0,1fr) 150px;gap:14px;align-items:center}
+.tll a{font-family:Cinzel,serif;font-weight:700;color:var(--steel);text-decoration:none}
+.tll small,.tlx small{display:block;color:var(--muted);font-size:.8rem}
+.tlb{position:relative;height:30px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:6px}
+.sg{position:absolute;top:0;bottom:0}
+.s1{background:rgba(216,208,200,.07)}.s2{background:rgba(232,89,58,.18)}.s3{background:rgba(180,108,255,.25)}
+.end{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--muted)}
+.dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;box-shadow:0 0 0 2px #0a0605}
+.res{font-weight:600}.res.k{color:var(--ok)}.res.w{color:#ff8a80}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;color:var(--muted);font-size:.88rem}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.leg i.b{border-radius:2px}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin:4px 164px 0 134px}
+@media(max-width:700px){.tlr{grid-template-columns:72px minmax(0,1fr)}.tlx{grid-column:2}.tlx small{display:inline;margin-left:8px}.axis{margin:4px 0 0 86px}}
+
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.br{display:grid;grid-template-columns:150px minmax(0,1fr) 36px;gap:10px;align-items:center;margin:8px 0}
+.bl{font-size:.9rem}.bv{text-align:right;font-weight:600}
+.bt{height:16px;background:rgba(255,255,255,.04);border-radius:4px;overflow:hidden}.bt span{display:block;height:100%}
+.va-table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:.92rem}
+.va-table th,.va-table td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+.va-table th{background:rgba(201,52,31,.25);color:#fff;font-family:Cinzel,serif;font-weight:600}
+.va-table th.r,.va-table td.r{text-align:right}
+
+
+.va-pts{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.va-pt{font-family:Cinzel,serif;font-weight:700;font-size:.95rem;padding:9px 18px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer}
+.va-pt[aria-selected=true]{background:linear-gradient(180deg,#a8321f,#7a1f14);color:#fff;border-color:#c9341f}
+.va-pt:focus-visible{outline:2px solid var(--ember2);outline-offset:2px}
+.va-pp{display:none}.va-pp.on{display:block}
+
+.hits{min-width:260px}.av{min-width:260px;font-size:.88rem;color:var(--steel)}
+.hit{display:inline-block;font-size:.78rem;border-left:3px solid;padding:1px 6px;margin:2px 4px 2px 0;background:rgba(255,255,255,.04);border-radius:3px;white-space:nowrap}
+@media(max-width:700px){.va-table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted)}.hits{min-width:0}.hit{white-space:normal}}
+
+
+#valthalak ol.fix{margin:16px 0 0;padding-left:22px;max-width:820px}ol.fix li{margin:8px 0}
+
+
+#valthalak .va-sec{margin-top:34px}#valthalak .va-sec h2{margin-top:0}
+#valthalak .lead{color:var(--muted);max-width:760px}#valthalak .mut{color:var(--muted)}#valthalak .ok{color:var(--ok)}#valthalak .r{text-align:right;white-space:nowrap}#valthalak .scroll{overflow-x:auto}
+#valthalak .va-sub{margin:0 0 18px}#valthalak .va-sub button{font-size:1rem;padding:9px 18px}
+#valthalak .va-card .big{font-family:Cinzel,serif;font-size:1.9rem;font-weight:800;color:var(--ember2);line-height:1.1}
+#valthalak .va-table td:first-child{min-width:0;background:none}
+</style>
+<style id="vat-css">
+#vat .vat-t{width:100%;border-collapse:collapse;font-size:14px}
+#vat .vat-t th{text-align:left;font-family:Cinzel,serif;font-size:12px;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line);padding:8px 10px}
+#vat .vat-t td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+#vat .vat-row{cursor:pointer}
+#vat .vat-row:hover td,#vat .vat-row.on td{background:rgba(255,255,255,.04)}
+#vat .vat-row td:first-child{white-space:nowrap}
+#vat .vat-car{display:inline-block;width:14px;color:var(--muted);transition:transform .15s}
+#vat .vat-row.on .vat-car{transform:rotate(90deg)}
+#vat .vat-res{display:inline-block;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+#vat .vat-res.Kill{color:#8fd18f;border-color:#2f5a2f;background:rgba(143,209,143,.08)}
+#vat .vat-res.Wipe{color:#ff8a80;border-color:#5a2a26;background:rgba(255,138,128,.08)}
+#vat .vat-res.Reset{color:var(--muted)}
+#vat .vat-pl b{margin-right:8px;white-space:nowrap;font-weight:600}
+#vat .vat-pl b.dead{text-decoration:line-through;opacity:.7}
+#vat .vat-det td{padding:0;background:rgba(0,0,0,.18)}
+#vat .vat-in{padding:18px 16px 22px}
+#vat .vat-sum{color:var(--muted);font-size:13px;margin:0 0 14px}
+#vat .vat-2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:16px}
+#vat .vat-c{background:linear-gradient(180deg,var(--panel2,#1d1110),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+#vat .vat-c h4{margin:0 0 8px;font-family:Cinzel,serif;font-size:14px}
+#vat .vat-c ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5}
+#vat .vat-c.ok h4{color:#8fd18f}#vat .vat-c.bad h4{color:#ff8a80}
+#vat .vat-m{display:flex;align-items:center;gap:8px;margin:4px 0;cursor:pointer;border-radius:6px;padding:2px 4px}
+#vat .vat-m:hover,#vat .vat-m.on{background:rgba(255,255,255,.06)}
+#vat .vat-mn{width:104px;flex:none;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vat .vat-mb{flex:1;height:18px;background:rgba(255,255,255,.04);border-radius:4px;overflow:hidden}
+#vat .vat-mb i{display:block;height:100%;border-radius:4px;opacity:.85}
+#vat .vat-mv{width:118px;flex:none;text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums}
+#vat .vat-mv small{color:var(--muted)}
+#vat .vat-tag{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px}
+#vat .vat-st{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+#vat .vat-st th,#vat .vat-st td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}
+#vat .vat-st th:first-child,#vat .vat-st td:first-child{text-align:left}
+#vat .vat-st th{color:var(--muted);font-weight:600}
+#vat .vat-sp{margin-top:14px}
+#vat .vat-x{float:right;background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:2px 10px;cursor:pointer}
+#vat .vat-hint{color:var(--muted);font-size:12px;margin:6px 0 0}
+@media(max-width:640px){#vat .vat-t td:nth-child(3){display:none}#vat .vat-t th:nth-child(3){display:none}#vat .vat-mv{width:92px}#vat .vat-mn{width:84px}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="revenant-icon.png" alt="Revenant crest">REVENANT</a>
+    <div class="navr">
+    <a class="disc mob" href="https://discord.gg/revenantwow" target="_blank" rel="noopener">Discord</a>
+    <button class="burger" id="burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="navmenu"><svg viewBox="0 0 24 24" width="22" height="22"><path id="bico" d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+    <ul id="navmenu">
+      <li class="hide"><a class="link" href="index.html#about">About</a></li>
+      <li class="hide"><a class="link" href="index.html#raids">Raid Times</a></li>
+      <li class="hide"><a class="link" href="index.html#apply">Apply</a></li>
+      <li><a class="link" href="roster.html">Roster</a></li>
+      <li class="dd"><a class="link on" href="raid-strats.html">Raid Strats</a><ul class="sub"><li><a href="raid-strats.html#hyjal">Hyjal Summit</a></li><li><a href="raid-strats.html#barrow">Barrow Deeps</a></li><li><a href="raid-strats.html#valthalak">Lord Valthalak</a></li><li><a href="raid-strats.html#calling">The Calling</a></li><li><a href="raid-strats.html#onyxia">Onyxia</a></li><li><a href="raid-strats.html#attunement">Onyxia Attunement</a></li><li><a href="raid-strats.html#consumables">Consumables</a></li><li><a href="raid-strats.html#mareeza">Mareeza Raid Assignments</a></li></ul></li>
+      <li><a class="link" href="addons.html">Revenant Addons</a></li>
+      <li><a class="link rla" href="https://rla.revenantwow.com" target="_blank" rel="noopener">RLA</a></li>
+      <li class="dli"><a class="disc" href="https://discord.gg/revenantwow" target="_blank" rel="noopener">Discord</a></li>
+    </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="rs-hero" id="top">
+  <div class="wrap">
+    <h1>Hyjal Summit 20</h1>
+    <p>Thu 17 Dec 2026 · 1:00 PM ET</p>
+    <p><a href="raid-strats.html#mareeza">&larr; Mareeza Raid Assignments</a></p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+<div class="mz-sheet"  style="margin:14px 0 22px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:rgba(201,52,31,.10)">
+<strong style="font-family:Cinzel,serif;color:#fff;font-size:1.1rem">Thu 17 Dec 2026 · 1:00 PM ET · Hyjal Summit 20</strong>
+<p style="margin:8px 0"><a href="downloads/Hyjal-Mareeza-Thu-2026-12-17.xlsx?v=20261216c" download>Download the sheet (.xlsx)</a></p>
+<div style="display:grid;grid-template-columns:1fr;gap:18px;margin-top:10px">
+<div><b>Raid comp and assignments</b><a href="raid-strats/mareeza-hyjal-20261217-groups.png?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-groups.png?v=20261216c" alt="Hyjal Summit raid groups, Thu 17 Dec 2026" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px"></a></div>
+<div><b>Setups, rationale and key strats</b><a href="raid-strats/mareeza-hyjal-20261217-plan.png?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-plan.png?v=20261216c" alt="Hyjal Summit setups, rationale and key strats" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px"></a></div>
+<div><b>Bosses 1 to 7</b><a href="raid-strats/mareeza-hyjal-20261217-bosses1.png?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-bosses1.png?v=20261216c" alt="Hyjal Summit bosses 1 to 7 assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px"></a></div>
+<div><b>Bosses 8 to 13</b><a href="raid-strats/mareeza-hyjal-20261217-bosses2.png?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-bosses2.png?v=20261216c" alt="Hyjal Summit bosses 8 to 13 assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px"></a></div>
+</div>
+<h4 style="font-family:Cinzel,serif;color:#fff;margin:22px 0 6px">Boss Guide</h4>
+<p style="margin:0 0 10px">Reference video: <a href="https://www.youtube.com/watch?v=SjNiopM-cUA" target="_blank" rel="noopener">Skook, Hyjal Summit Raid Guide: All 13 Bosses (Post-Nerf)</a></p>
+<div style="display:grid;grid-template-columns:1fr;gap:18px">
+<div id="mareeza-hyjal-20261217-boss01"><b>1 · Bandalar</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=75s" target="_blank" rel="noopener" style="font-size:.9em">Video 1:15</a><a href="raid-strats/mareeza-hyjal-20261217-boss01.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss01.jpg?v=20261216c" alt="Bandalar positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss02"><b>2 · Old Gloomlurker</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=157s" target="_blank" rel="noopener" style="font-size:.9em">Video 2:37</a><a href="raid-strats/mareeza-hyjal-20261217-boss02.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss02.jpg?v=20261216c" alt="Old Gloomlurker positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss03"><b>3 · Gharalis the Abyssal</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=268s" target="_blank" rel="noopener" style="font-size:.9em">Video 4:28</a><a href="raid-strats/mareeza-hyjal-20261217-boss03.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss03.jpg?v=20261216c" alt="Gharalis the Abyssal positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss04"><b>4 · Kathris the Haunted</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=386s" target="_blank" rel="noopener" style="font-size:.9em">Video 6:26</a><a href="raid-strats/mareeza-hyjal-20261217-boss04.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss04.jpg?v=20261216c" alt="Kathris the Haunted positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss05"><b>5 · Ancient of Decay</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=515s" target="_blank" rel="noopener" style="font-size:.9em">Video 8:35</a><a href="raid-strats/mareeza-hyjal-20261217-boss05.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss05.jpg?v=20261216c" alt="Ancient of Decay positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss06"><b>6 · Time-Lost Battalion</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=624s" target="_blank" rel="noopener" style="font-size:.9em">Video 10:24</a><a href="raid-strats/mareeza-hyjal-20261217-boss06.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss06.jpg?v=20261216c" alt="Time-Lost Battalion positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss07"><b>7 · Sylvestris Dusksong</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=751s" target="_blank" rel="noopener" style="font-size:.9em">Video 12:31</a><a href="raid-strats/mareeza-hyjal-20261217-boss07.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss07.jpg?v=20261216c" alt="Sylvestris Dusksong positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss08"><b>8 · Anara Chillwind</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=869s" target="_blank" rel="noopener" style="font-size:.9em">Video 14:29</a><a href="raid-strats/mareeza-hyjal-20261217-boss08.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss08.jpg?v=20261216c" alt="Anara Chillwind positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss09"><b>9 · Elder Minderel</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=1020s" target="_blank" rel="noopener" style="font-size:.9em">Video 17:00</a><a href="raid-strats/mareeza-hyjal-20261217-boss09.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss09.jpg?v=20261216c" alt="Elder Minderel positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss10"><b>10 · Tracker Stillwind</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=1139s" target="_blank" rel="noopener" style="font-size:.9em">Video 18:59</a><a href="raid-strats/mareeza-hyjal-20261217-boss10.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss10.jpg?v=20261216c" alt="Tracker Stillwind positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss11"><b>11 · Council of Thorns</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=1256s" target="_blank" rel="noopener" style="font-size:.9em">Video 20:56</a><a href="raid-strats/mareeza-hyjal-20261217-boss11.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss11.jpg?v=20261216c" alt="Council of Thorns positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss12"><b>12 · Nythus the Dreambound</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=1372s" target="_blank" rel="noopener" style="font-size:.9em">Video 22:52</a><a href="raid-strats/mareeza-hyjal-20261217-boss12.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss12.jpg?v=20261216c" alt="Nythus the Dreambound positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+<div id="mareeza-hyjal-20261217-boss13"><b>13 · The Wild King</b> <a href="https://www.youtube.com/watch?v=SjNiopM-cUA&amp;t=1496s" target="_blank" rel="noopener" style="font-size:.9em">Video 24:56</a><a href="raid-strats/mareeza-hyjal-20261217-boss13.jpg?v=20261216c" target="_blank" rel="noopener"><img src="raid-strats/mareeza-hyjal-20261217-boss13.jpg?v=20261216c" alt="The Wild King positions and assignments" loading="lazy" style="width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px"></a></div>
+</div>
+</div>
+
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; <span id="yr"></span> Trade Genius, Inc. All rights reserved. Revenant is a Horde guild on WoW Forever.</div>
+    <div><a href="https://discord.gg/revenantwow" target="_blank" rel="noopener">discord.gg/revenantwow</a> &nbsp;&bull;&nbsp; <a href="mailto:mareeza@revenantwow.com">mareeza@revenantwow.com</a></div>
+  </div>
+</footer>
+<script>
+(function(){var n=document.getElementById('nav'),b=document.getElementById('burger'),ic=document.getElementById('bico');
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close the menu':'Open the menu');ic.setAttribute('d',o?'M6 6l12 12M18 6L6 18':'M4 7h16M4 12h16M4 17h16')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!n.classList.contains('open'))});
+document.getElementById('navmenu').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('click',function(e){if(!n.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+window.addEventListener('resize',function(){if(window.innerWidth>760)set(false)});})();
+</script>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+</body>
+</html>
