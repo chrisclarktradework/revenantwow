@@ -170,6 +170,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 #thisweek .tw-n{color:var(--text);font-weight:600}
 #thisweek .tw-c{color:var(--muted)}
 /*/THISWEEK*/
+/*DAYTILES*/#daytiles{padding:22px 0 18px;border-bottom:1px solid var(--line);background:var(--bg2)}
+#daytiles .dt-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+#daytiles h3{color:var(--steel);margin:2px 0 8px;font-size:1.1rem}
+#daytiles .dt-y{font-family:Cinzel,serif;color:var(--ember2);margin-right:6px}
+#daytiles .dt-src{color:var(--ember2);font-size:.85rem;white-space:nowrap}
+#daytiles .dt-q{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--ember);color:var(--text);font-style:italic;background:rgba(255,255,255,.02);border-radius:0 8px 8px 0}
+#daytiles .dt-q cite{display:block;margin-top:6px;font-style:normal;color:var(--muted);font-size:.85rem}
+#daytiles .dt-q cite:before{content:"\2014 \00a0"}
+#daytiles .dt-now{margin-top:10px;color:var(--text)}
+/*/DAYTILES*/
 </style>
 </head>
 <body>
@@ -194,6 +204,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
   </div>
 </nav>
 
+<!--DAYTILES-->
+<section id="daytiles" data-date="2026-12-17">
+  <div class="wrap">
+    <div class="dt-grid">
+      <div class="card dt-card"><span class="pill">This day in history &bull; 17 December</span>
+        <h3><span class="dt-y">1903</span> The first powered flight</h3>
+        <p>Orville and Wilbur Wright fly the first powered airplane near Kitty Hawk, North Carolina. The first flight is 12 seconds long and goes 120 feet. <a class="dt-src" href="https://www.nps.gov/wrbr/historyculture/thefirstflight.htm" target="_blank" rel="noopener">Source</a></p>
+        <blockquote class="dt-q">&ldquo;It is possible to fly without motors, but not without knowledge and skill.&rdquo;<cite>Wilbur Wright, letter to Octave Chanute, 1900</cite></blockquote>
+      </div>
+      <div class="card dt-card"><span class="pill">This week in WoW history</span>
+        <h3><span class="dt-y">2004</span> Patch 1.2: Mysteries of Maraudon</h3>
+        <p>On 18 December 2004 the first content patch after launch adds Maraudon, a level 40 to 49 dungeon in Desolace. The patch also brings the first Feast of Winter Veil. <a class="dt-src" href="https://warcraft.wiki.gg/wiki/Patch_1.2.0" target="_blank" rel="noopener">Source</a></p>
+        
+      </div>
+    </div>
+  </div>
+</section>
+<!--/DAYTILES-->
 <header class="hero" id="top">
   <div class="wrap">
     <img class="logo" src="revenant-banner.jpg" alt="Revenant guild banner" width="1200" height="524">
