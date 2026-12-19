@@ -620,7 +620,7 @@ function start(D){
   var RD=Math.round((Date.parse(D.raid+'T00:00:00Z')-snap)/DAY);
   function dt(d,dow){var x=new Date(snap+d*DAY);return (dow?DOW[x.getUTCDay()]+' ':'')+x.getUTCDate()+' '+MON[x.getUTCMonth()]}
   var raidTxt=dt(RD);
-  var S={pace:1,grate:1,sort:'ready',dir:1,ccls:'hbar',cm:{},tm:{},dr:null};
+  var S={pace:1,grate:1,sort:'name',dir:1,ccls:'hbar',cm:{},tm:{},dr:null};
   var T=D.roster.map(function(r){return {name:r[0],race:r[1],cls:r[2],lvl:r[3],rank:r[4],p:r[5],pct:r[6],x:r[7],trk:r[8]||null,g:r[9]||null,gr:r[10]||0,own:r[11]||null,slug:r[12]||null,ony:r[13]===undefined?null:r[13]}});
   var TOT={};(D.teams||[]).forEach(function(tm){var seen={};tm.members.forEach(function(m){if(!m[3])return;var n=m[3].toLowerCase();if(seen[n])return;seen[n]=1;(TOT[n]=TOT[n]||[]).push(tm.name)})});
   function teamsOf(t){return TOT[t.name.toLowerCase()]||[]}
@@ -977,7 +977,7 @@ function start(D){
     var m=s.match(/(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/);if(m)return MI[m[2]]*40+(+m[1]);
     var n=s.replace(/[,+%]/g,'').replace('<','').match(/^-?\d+(\.\d+)?/);if(n)return parseFloat(n[0]);return s.toLowerCase()}
   function arrows(t){[].forEach.call(t.querySelectorAll('thead th'),function(th){if(!th.querySelector('.sa'))th.insertAdjacentHTML('beforeend','<span class="sa" aria-hidden="true"><i>&#9650;</i><i>&#9660;</i></span>')})}
-  function applySort(id){var t=$(id);if(!t||!t.tHead)return;t.classList.add('gs');arrows(t);var st=SORTS[id];
+  function applySort(id){var t=$(id);if(!t||!t.tHead)return;t.classList.add('gs');arrows(t);var st=SORTS[id];if(!st){var ni=-1;[].some.call(t.tHead.rows[0].cells,function(th,i){if(/^(name|signup|toon|player)$/i.test(th.textContent.replace(/[\u25B2\u25BC]/g,'').trim())){ni=i;return true}return false});if(ni>=0)st=SORTS[id]={i:ni,d:1}}
     [].forEach.call(t.tHead.rows[0].cells,function(th,i){th.classList.toggle('up',!!st&&st.i===i&&st.d===1);th.classList.toggle('dn',!!st&&st.i===i&&st.d===-1)});
     if(!st)return;var tb=t.tBodies[0];if(!tb)return;var rows=[].slice.call(tb.rows),fix=rows.filter(function(r){return r.classList.contains('tot')}),srt=rows.filter(function(r){return !r.classList.contains('tot')});
     srt.sort(function(a,b){var x=sval(a.cells[st.i]),y=sval(b.cells[st.i]);var r=(typeof x==='number'&&typeof y==='number')?x-y:String(x).localeCompare(String(y));return r*st.d});
@@ -1166,7 +1166,7 @@ function start(D){
     $('pv').innerHTML=h;applySort('pv');
     var bars=rk.map(function(r){return [r,V(cell(r,null))||0]}),bm=Math.max(1,Math.max.apply(null,bars.map(function(b){return b[1]})));
     renderDist(bars,rd,vl);
-    if(PSEL){var a=cell(PSEL[0],PSEL[1]).sort(function(x,y){return y.lvl-x.lvl||x.name.localeCompare(y.name)});
+    if(PSEL){var a=cell(PSEL[0],PSEL[1]).sort(function(x,y){return x.name.localeCompare(y.name)});
       var nm=[PSEL[0],PSEL[1]].filter(function(x){return x!==null}).join(' and ')||'All toons';
       $('drill').innerHTML='<h3>'+esc(nm)+': '+a.length+' toons</h3><div class="chips">'+a.map(function(t){return chip(t,1)}).join('')+'</div>'}
     else $('drill').innerHTML='';

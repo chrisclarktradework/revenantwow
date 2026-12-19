@@ -4183,5 +4183,45 @@ function go(){var h=location.hash.slice(1);for(var k in m){if(m[k]===h){p.queryS
 p.querySelectorAll('.rs-sub button').forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'','#'+m[b.dataset.ph]);});});
 window.addEventListener('hashchange',go);go();})();
 </script>
+<!--RVSORT-->
+<style id="rvsort-css">
+table.rv-sort thead th{cursor:pointer;user-select:none;white-space:nowrap}
+table.rv-sort thead th:hover,table.rv-sort thead th:focus{color:#fff;outline:none}
+.rv-sa{display:inline-flex;flex-direction:column;vertical-align:middle;margin-left:5px;font-size:.6em;line-height:.95;opacity:.4}
+.rv-sa i{font-style:normal}
+th.rv-up .rv-sa,th.rv-dn .rv-sa,.rv-lbar button.rv-up .rv-sa,.rv-lbar button.rv-dn .rv-sa{opacity:1}
+th.rv-up .rv-sa i:last-child,th.rv-dn .rv-sa i:first-child,.rv-lbar .rv-up .rv-sa i:last-child,.rv-lbar .rv-dn .rv-sa i:first-child{opacity:.25}
+th.rv-up .rv-sa i:first-child,th.rv-dn .rv-sa i:last-child,.rv-lbar .rv-up .rv-sa i:first-child,.rv-lbar .rv-dn .rv-sa i:last-child{color:#e8593a}
+.rv-lbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0;font-size:.8rem;color:var(--muted,#a89088)}
+.rv-lbar button{font:inherit;color:var(--text,#ece3db);background:rgba(0,0,0,.25);border:1px solid var(--line,#3a2420);border-radius:6px;padding:3px 9px;cursor:pointer;display:inline-flex;align-items:center}
+.rv-lbar button:hover{border-color:#e8593a}
+.rv-lbar+ul{margin-top:8px!important}
+</style>
+<script id="rvsort-js">
+function rvT(c){return (c?c.textContent:'').replace(/[\u25B2\u25BC]/g,'').replace(/\s+/g,' ').trim()}
+function rvV(s){var m=s.match(/^(\d+):(\d\d)(?!\d)/);if(m)return (+m[1])*60+(+m[2]);var n=s.replace(/,/g,'').match(/^[-+]?\d+(\.\d+)?/);if(n)return parseFloat(n[0]);return s.toLowerCase()}
+function rvC(a,b){if(typeof a==='number'&&typeof b==='number')return a-b;if(typeof a==='number')return -1;if(typeof b==='number')return 1;return a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})}
+var RVA='<span class="rv-sa" aria-hidden="true"><i>&#9650;</i><i>&#9660;</i></span>';
+(function(){
+var KEY=/^(player|players|name|toon|signup|who|slot|tank|shaman)$/i;
+function sortT(t,i,d){var tb=t.tBodies[0],rows=[].slice.call(tb.rows);
+  rows.sort(function(x,y){return rvC(rvV(rvT(x.cells[i])),rvV(rvT(y.cells[i])))*d||rvC(rvT(x.cells[0]).toLowerCase(),rvT(y.cells[0]).toLowerCase())});
+  rows.forEach(function(r){tb.appendChild(r)});
+  [].forEach.call(t.tHead.rows[0].cells,function(th,j){th.classList.toggle('rv-up',j===i&&d===1);th.classList.toggle('rv-dn',j===i&&d===-1);th.setAttribute('aria-sort',j===i?(d===1?'ascending':'descending'):'none')});
+  t._rv={i:i,d:d}}
+function ok(t){if(t._rv||t.classList.contains('rv-sort')||t.id==='mz-list'||t.classList.contains('vat-t')||t.classList.contains('gs'))return false;
+  if(!t.tHead||!t.tHead.rows.length||t.tBodies.length!==1)return false;var h=t.tHead.rows[0].cells;if(!h.length||!KEY.test(rvT(h[0])))return false;
+  var tb=t.tBodies[0];if(tb.rows.length<2||tb.querySelector('[rowspan],[colspan]'))return false;return true}
+function init(t){if(!ok(t))return;t.classList.add('rv-sort');
+  [].forEach.call(t.tHead.rows[0].cells,function(th){th.insertAdjacentHTML('beforeend',RVA);th.tabIndex=0;th.title='Select to sort by this column'});sortT(t,0,1)}
+function scan(r){[].forEach.call(r.querySelectorAll('table'),init)}
+function go(th){var t=th.closest('table'),i=th.cellIndex,s=t._rv;sortT(t,i,s&&s.i===i?-s.d:1)}
+document.addEventListener('click',function(e){var th=e.target.closest&&e.target.closest('table.rv-sort thead th');if(th)go(th)});
+document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var th=e.target.closest&&e.target.closest('table.rv-sort thead th');if(th){e.preventDefault();go(th)}});
+scan(document);
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType!==1)return;if(n.tagName==='TABLE')init(n);else if(n.querySelectorAll)scan(n)})})}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<!--/RVSORT-->
 </body>
 </html>
